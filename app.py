@@ -136,14 +136,6 @@ def dashboard():
     datos = cargar_datos()
     ahora = datetime.now(ZONA)
 
-    df = pd.DataFrame(datos.get("buques", []))
-    if df.empty:
-        st.warning("Todavía no hay datos de buques. Revisa la tarea de GitHub Actions.")
-        return
-    df["eta_dt"] = df["eta"].map(a_fecha)
-    df["etf_dt"] = df["etf"].map(a_fecha)
-    df["grupo"] = df["carga"].map(grupo_carga)
-
     # --- Encabezado ---
     logo = logo_base64()
     img = f'<img src="data:image/png;base64,{logo}" alt="Grupo CSI"><span class="sep"></span>' if logo else ""
@@ -159,6 +151,22 @@ def dashboard():
         """,
         unsafe_allow_html=True,
     )
+
+    pestana_actual, pestana_historico = st.tabs(["En tiempo real", "Histórico"])
+    with pestana_actual:
+        vista_tiempo_real(datos, ahora)
+    with pestana_historico:
+        vista_historico()
+
+
+def vista_tiempo_real(datos, ahora):
+    df = pd.DataFrame(datos.get("buques", []))
+    if df.empty:
+        st.warning("Todavía no hay datos de buques. Revisa la tarea de GitHub Actions.")
+        return
+    df["eta_dt"] = df["eta"].map(a_fecha)
+    df["etf_dt"] = df["etf"].map(a_fecha)
+    df["grupo"] = df["carga"].map(grupo_carga)
 
     # --- Estatus del puerto ---
     puerto = datos.get("puerto") or {}
@@ -251,7 +259,7 @@ def dashboard():
         texto_buscar = f1.text_input("Buscar", placeholder="Buque, naviera o terminal")
         estatus_sel = f2.multiselect("Estatus", ["Atracado", "Por arribar", "Fondeado"],
                                      default=["Atracado", "Por arribar", "Fondeado"])
-        cargas_sel = f3.multiselect("Tipo de carga", sorted(base["grupo"].unique()))
+        cargas_sel = f3.multiselect("Tipo de carga", sorted(base["grupo"].unique()), placeholder="Todas")
 
         tabla = base[base["estatus"].isin(estatus_sel)]
         if cargas_sel:
@@ -296,6 +304,7 @@ def dashboard():
             vista.to_csv(index=False).encode("utf-8-sig"),
             file_name="programacion_buques_veracruz.csv",
             mime="text/csv",
+            key="desc_actual",
         )
 
     if datos.get("errores"):
@@ -307,6 +316,206 @@ def dashboard():
         '<span>Preparado por Carlos de Santelmo · Ejecutivo Comercial, Grupo CSI</span></div>',
         unsafe_allow_html=True,
     )
+
+
+
+# ----------------------------------------------------------------------
+# Histórico
+# ----------------------------------------------------------------------
+URL_HIST = f"https://raw.githubusercontent.com/{REPO}/main/data/"
+
+
+@st.cache_data(ttl=600, show_spinner=False)
+def cargar_csv(nombre):
+    """Lee un CSV histórico de GitHub; si falla, usa la copia local."""
+    for origen in (URL_HIST + nombre, CARPETA / "data" / nombre):
+        try:
+            return pd.read_csv(origen, dtype=str, encoding="utf-8-sig").fillna("")
+        except Exception:
+            continue
+    return pd.DataFrame()
+
+
+def a_fecha_iso(serie):
+    return pd.to_datetime(serie, format="%Y-%m-%d %H:%M", errors="coerce")
+
+
+def descargar(df, nombre, etiqueta):
+    st.download_button(
+        etiqueta,
+        df.to_csv(index=False).encode("utf-8-sig"),
+        file_name=nombre,
+        mime="text/csv",
+        key=f"desc_{nombre}",
+    )
+
+
+def horas_cerrado(eventos):
+    """Duración de cada cierre a la navegación mayor, por bahía."""
+    ev = eventos[eventos["navegacion"] == "Mayor"].copy()
+    ev["dt"] = a_fecha_iso(ev["fecha_hora"])
+    ev = ev.dropna(subset=["dt"]).sort_values("dt")
+    cierres = []
+    for bahia, grupo in ev.groupby("bahia"):
+        inicio = None
+        motivo = ""
+        for r in grupo.itertuples():
+            if r.tipo == "Cierre" and inicio is None:
+                inicio, motivo = r.dt, r.motivo
+            elif r.tipo == "Apertura" and inicio is not None:
+                cierres.append({"Bahía": bahia.title(), "Cerró": inicio, "Abrió": r.dt,
+                                "Horas cerrado": round((r.dt - inicio).total_seconds() / 3600, 1),
+                                "Motivo": motivo.capitalize()})
+                inicio = None
+        if inicio is not None:
+            cierres.append({"Bahía": bahia.title(), "Cerró": inicio, "Abrió": pd.NaT,
+                            "Horas cerrado": None, "Motivo": motivo.capitalize() + " (sigue cerrado)"})
+    return pd.DataFrame(cierres)
+
+
+def vista_historico():
+    buques = cargar_csv("historico_buques.csv")
+    puerto = cargar_csv("historico_puerto.csv")
+    if buques.empty and puerto.empty:
+        st.info("El histórico se empezará a llenar con la siguiente actualización de datos.")
+        return
+
+    hoy = datetime.now(ZONA).date()
+    c1, c2 = st.columns([1, 2])
+    rango = c1.date_input(
+        "Periodo",
+        value=(hoy - timedelta(days=90), hoy + timedelta(days=15)),
+        format="DD/MM/YYYY",
+        key="hist_rango",
+    )
+    if not isinstance(rango, (list, tuple)) or len(rango) != 2:
+        st.caption("Elige la fecha final del periodo.")
+        return
+    desde, hasta = pd.Timestamp(rango[0]), pd.Timestamp(rango[1]) + pd.Timedelta(days=1)
+    c2.caption(
+        "El periodo se aplica a la ETA de cada buque (o a su fecha de fondeo) y a la fecha de cada evento del puerto. "
+        "Desde que se activó el registro, también se guardan muelle, carga, fondeo, atraque y salida aproximada."
+    )
+
+    # --- Buques ---
+    st.markdown("#### Buques")
+    if buques.empty:
+        st.caption("Sin registros de buques todavía.")
+    else:
+        b = buques.copy()
+        b["eta_dt"] = (a_fecha_iso(b["eta"])
+                       .fillna(a_fecha_iso(b["fecha_fondeo"]))
+                       .fillna(a_fecha_iso(b["primera_vez_visto"])))
+        b["grupo"] = b["carga"].map(lambda c: grupo_carga(c) if c else "Sin dato")
+        b = b[(b["eta_dt"] >= desde) & (b["eta_dt"] < hasta)]
+
+        f1, f2, f3, f4 = st.columns([2, 1.3, 1.3, 1.2])
+        buscar = f1.text_input("Buscar", placeholder="Buque, viaje, naviera o terminal", key="hist_buscar")
+        navieras = f2.multiselect("Naviera", sorted(n for n in b["naviera"].unique() if n), key="hist_nav", placeholder="Todas")
+        cargas = f3.multiselect("Tipo de carga", sorted(b["grupo"].unique()), key="hist_carga", placeholder="Todas")
+        sin_servicio = f4.toggle("Ocultar servicio", value=True, key="hist_serv")
+
+        if sin_servicio:
+            b = b[b["servicio"] != "si"]
+        if navieras:
+            b = b[b["naviera"].isin(navieras)]
+        if cargas:
+            b = b[b["grupo"].isin(cargas)]
+        if buscar:
+            t = buscar.upper()
+            b = b[b[["buque", "viaje", "naviera", "terminal"]].apply(
+                lambda fila: fila.str.upper().str.contains(t, regex=False)).any(axis=1)]
+
+        atraque = a_fecha_iso(b["fecha_atraque"])
+        salida = a_fecha_iso(b["fecha_salida_aprox"])
+        estadia = ((salida - atraque).dt.total_seconds() / 86400).dropna()
+        kpis = [
+            ("Buques en el periodo", len(b), "#0B5CAD", "según su ETA"),
+            ("Navieras", b["naviera"].replace("", pd.NA).nunique(), "#3D4A5C", "distintas"),
+            ("Fondeos registrados", int((b["fecha_fondeo"] != "").sum()), "#B45309", "buques que esperaron en fondeadero"),
+            ("Estadía promedio en muelle", f"{estadia.mean():.1f} d" if len(estadia) else "—", "#12804A",
+             f"de {len(estadia)} buques con atraque y salida registrados"),
+        ]
+        for col, (t, v, color, nota) in zip(st.columns(4), kpis):
+            col.markdown(
+                f'<div class="kpi"><div class="t">{t}</div><div class="v" style="color:{color}">{v}</div>'
+                f'<div class="n">{e(nota)}</div></div>',
+                unsafe_allow_html=True,
+            )
+
+        if not b.empty:
+            st.write("")
+            por_mes = (b.assign(Mes=b["eta_dt"].dt.strftime("%Y-%m"))
+                         .groupby(["Mes", "grupo"]).size().unstack(fill_value=0))
+            st.markdown("**Buques por mes y tipo de carga**")
+            st.bar_chart(por_mes, height=260)
+
+        vista = pd.DataFrame({
+            "Viaje": b["viaje"],
+            "Buque": b["buque"],
+            "Naviera": b["naviera"],
+            "Terminal / maniobrista": b["terminal"],
+            "Tipo de carga": b["carga"],
+            "Muelle": b["muelle"],
+            "País": b["pais"],
+            "Eslora (m)": b["eslora_m"],
+            "TRB": b["trb"],
+            "ETA": b["eta"],
+            "ETF": b["etf"],
+            "Fondeo": b["fecha_fondeo"],
+            "Motivo de fondeo": b["motivo_fondeo"],
+            "Atraque": b["fecha_atraque"],
+            "Salida aprox.": b["fecha_salida_aprox"],
+            "Último estatus": b["ultimo_estatus"],
+        }).sort_values("ETA", ascending=False)
+        st.dataframe(vista, hide_index=True, width="stretch", height=min(520, 38 + 35 * max(len(vista), 1)))
+        st.caption(f"{len(vista)} buques en el periodo")
+        descargar(vista, "historico_buques_veracruz.csv", "Descargar histórico de buques en Excel (CSV)")
+
+    # --- Puerto ---
+    st.write("")
+    st.markdown("#### Aperturas y cierres del puerto")
+    if puerto.empty:
+        st.caption("Sin eventos del puerto todavía.")
+        return
+    p = puerto.copy()
+    p["dt"] = a_fecha_iso(p["fecha_hora"])
+    p = p[(p["dt"] >= desde) & (p["dt"] < hasta)]
+
+    cierres = horas_cerrado(puerto)
+    if not cierres.empty:
+        cierres = cierres[(cierres["Cerró"] >= desde) & (cierres["Cerró"] < hasta)]
+
+    k1, k2, k3 = st.columns(3)
+    total_horas = cierres["Horas cerrado"].dropna().sum() if not cierres.empty else 0
+    for col, (t, v, color, nota) in zip((k1, k2, k3), [
+        ("Cierres a navegación mayor", len(cierres), "#B42318", "en el periodo, ambas bahías"),
+        ("Horas de cierre", f"{total_horas:,.0f}", "#B45309", "suma de todas las bahías"),
+        ("Eventos registrados", len(p), "#3D4A5C", "aperturas y cierres, mayor y menor"),
+    ]):
+        col.markdown(
+            f'<div class="kpi"><div class="t">{t}</div><div class="v" style="color:{color}">{v}</div>'
+            f'<div class="n">{e(nota)}</div></div>',
+            unsafe_allow_html=True,
+        )
+    st.write("")
+
+    if not cierres.empty:
+        st.markdown("**Cierres a la navegación mayor**")
+        tabla_c = cierres.assign(
+            **{"Cerró": cierres["Cerró"].dt.strftime("%d/%m/%Y %H:%M"),
+               "Abrió": cierres["Abrió"].dt.strftime("%d/%m/%Y %H:%M").fillna("—")}
+        ).sort_values("Cerró", ascending=False)
+        st.dataframe(tabla_c, hide_index=True, width="stretch")
+        descargar(tabla_c, "cierres_puerto_veracruz.csv", "Descargar cierres en Excel (CSV)")
+
+    st.markdown("**Todos los eventos de la bitácora**")
+    eventos = pd.DataFrame({
+        "Fecha": p["fecha"], "Hora": p["hora"], "Bahía": p["bahia"].str.title(),
+        "Evento": p["evento"].str.capitalize(), "Navegación": p["navegacion"], "Motivo": p["motivo"],
+    })
+    st.dataframe(eventos, hide_index=True, width="stretch", height=min(420, 38 + 35 * max(len(eventos), 1)))
+    descargar(eventos, "bitacora_puerto_veracruz.csv", "Descargar bitácora en Excel (CSV)")
 
 
 dashboard()

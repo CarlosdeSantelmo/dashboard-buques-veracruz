@@ -10,15 +10,23 @@ Lee cuatro tableros públicos:
 
 y guarda el resultado en data/buques.json y data/buques.csv.
 
+Además lleva dos registros históricos que se acumulan y nunca se borran:
+  - data/historico_buques.csv  (un renglón por viaje)
+  - data/historico_puerto.csv  (cada apertura y cierre del puerto)
+El histórico de buques también se completa con la página "Histórico de
+buques" de MediPort. Para llenar meses anteriores, corre la tarea a mano
+con la fecha de inicio (variable HISTORICO_DESDE, formato dd/mm/aaaa).
+
 Las tablas de MediPort se dibujan con JavaScript, por eso se usa un
 navegador automático (Playwright con Chromium).
 """
 
 import csv
 import json
+import os
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -28,6 +36,7 @@ PAGINAS = {
     "atracados": BASE + "atracados.aspx",
     "fondeados": BASE + "fondeados.aspx",
     "bitacora": BASE + "bitacoraBahiaPublica.aspx",
+    "historico": BASE + "Historico.aspx",
 }
 ZONA = ZoneInfo("America/Mexico_City")
 CARPETA = Path(__file__).resolve().parent / "data"
@@ -286,10 +295,80 @@ def abrir(page, url, encabezado):
     return buscar_tabla(page, encabezado)
 
 
-def extraer():
+# ----------------------------------------------------------------------
+# Página "Histórico de buques" de MediPort
+# ----------------------------------------------------------------------
+def fecha_historico(texto):
+    """'04/12/2026 11:00:00 p. m.' -> '2026-12-04 23:00'"""
+    t = limpiar(texto).lower().replace(".", "").replace(" ", "")
+    m = re.match(r"(\d{2}/\d{2}/\d{4})(\d{1,2}):(\d{2})(?::\d{2})?(am|pm)?", t)
+    if not m:
+        return a_iso(texto)
+    fecha, hora, minuto, ampm = m.groups()
+    hora = int(hora)
+    if ampm == "pm" and hora < 12:
+        hora += 12
+    if ampm == "am" and hora == 12:
+        hora = 0
+    return a_iso(f"{fecha} {hora:02d}:{minuto}")
+
+
+def convertir_historico_mediport(tabla):
+    salida = []
+    for f in filas_a_dicts(tabla):
+        viaje = f.get("VID", "")
+        if not viaje:
+            continue
+        salida.append({
+            "viaje": viaje,
+            "buque": limpiar_buque(f.get("NOMBRE", "") or f.get("ID", "")),
+            "pais": f.get("PAIS", ""),
+            "eslora_m": a_numero(f.get("ESLORA")),
+            "trb": f.get("TRB", ""),
+            "terminal": limpiar_terminal(f.get("MANIOBRISTA", "")),
+            "naviera": f.get("NAVIERA", ""),
+            "eta": fecha_historico(f.get("ETA", "")),
+            "etf": fecha_historico(f.get("ETF", "")),
+        })
+    return salida
+
+
+def leer_historico_mediport(page, desde, hasta, dias_por_busqueda=7):
+    """Busca en la página Histórico de MediPort por bloques de fechas."""
+    page.goto(PAGINAS["historico"], wait_until="domcontentloaded", timeout=90_000)
+    page.wait_for_selector("input[placeholder='Fecha Inicial']", timeout=90_000)
+    filas = []
+    inicio = desde
+    while inicio <= hasta:
+        fin = min(inicio + timedelta(days=dias_por_busqueda - 1), hasta)
+        page.fill("input[placeholder='Fecha Inicial']", inicio.strftime("%d/%m/%Y"))
+        page.fill("input[placeholder='Fecha Final']", fin.strftime("%d/%m/%Y"))
+        page.keyboard.press("Escape")
+        page.get_by_role("button", name="Buscar").click()
+        try:
+            page.wait_for_load_state("networkidle", timeout=60_000)
+        except Exception:
+            pass
+        page.wait_for_timeout(2000)
+        try:
+            tabla = buscar_tabla(page, "TRB")
+            nuevas = convertir_historico_mediport(leer_con_paginas(page, tabla))
+            filas.extend(nuevas)
+            print(f"    histórico {inicio:%d/%m/%Y}-{fin:%d/%m/%Y}: {len(nuevas)}")
+        except Exception as e:
+            print(f"    histórico {inicio:%d/%m/%Y}-{fin:%d/%m/%Y}: error {e}", file=sys.stderr)
+        inicio = fin + timedelta(days=1)
+    return filas
+
+
+# ----------------------------------------------------------------------
+# Extracción completa
+# ----------------------------------------------------------------------
+def extraer(paginas_bitacora=4, historico_desde=None):
     from playwright.sync_api import sync_playwright
 
-    resultado = {"buques": [], "puerto": None, "errores": []}
+    resultado = {"buques": [], "puerto": None, "errores": [], "leidas": [],
+                 "historico_mediport": []}
     with sync_playwright() as p:
         navegador = p.chromium.launch()
         page = navegador.new_page(locale="es-MX", timezone_id="America/Mexico_City")
@@ -298,7 +377,9 @@ def extraer():
             ("programados", "MUELLE", leer_con_paginas, convertir_programados),
             ("atracados", "MANIOBRISTA", leer_con_paginas, convertir_atracados),
             ("fondeados", "MOTIVO DE FONDEO", leer_con_paginas, convertir_fondeados),
-            ("bitacora", "EVENTO", leer_bitacora, convertir_bitacora),
+            ("bitacora", "EVENTO",
+             lambda pg, t: leer_bitacora(pg, t, max_paginas=paginas_bitacora),
+             lambda d: {"tabla": d, **convertir_bitacora(d)}),
         ]
         for nombre, encabezado, lector, convertidor in tareas:
             try:
@@ -308,12 +389,139 @@ def extraer():
                     resultado["puerto"] = datos
                 else:
                     resultado["buques"].extend(datos)
+                resultado["leidas"].append(nombre)
                 print(f"OK  {nombre}")
             except Exception as e:  # una página caída no detiene a las demás
                 print(f"ERR {nombre}: {e}", file=sys.stderr)
                 resultado["errores"].append(f"{nombre}: {e}")
+
+        # Histórico de MediPort: en cada corrida, los últimos 3 días;
+        # en una corrida manual con HISTORICO_DESDE, desde esa fecha.
+        hoy = datetime.now(ZONA).replace(tzinfo=None)
+        desde = historico_desde or (hoy - timedelta(days=3))
+        try:
+            resultado["historico_mediport"] = leer_historico_mediport(page, desde, hoy)
+            print(f"OK  historico ({len(resultado['historico_mediport'])} renglones)")
+        except Exception as e:
+            print(f"ERR historico: {e}", file=sys.stderr)
+            resultado["errores"].append(f"historico: {e}")
         navegador.close()
     return resultado
+
+
+# ----------------------------------------------------------------------
+# Registros históricos
+# ----------------------------------------------------------------------
+CAMPOS_HIST_BUQUES = [
+    "viaje", "buque", "pais", "eslora_m", "trb", "terminal", "naviera", "carga",
+    "muelle", "eta", "etf", "fecha_fondeo", "motivo_fondeo", "fecha_atraque",
+    "fecha_salida_aprox", "ultimo_estatus", "primera_vez_visto", "ultima_vez_visto",
+    "servicio",
+]
+CAMPOS_HIST_PUERTO = ["bahia", "tipo", "navegacion", "evento", "motivo", "fecha", "hora", "fecha_hora"]
+
+
+def a_iso(texto):
+    """'21/12/2026 06:00' -> '2026-12-21 06:00' (vacío si no se puede leer)."""
+    texto = limpiar(texto)
+    for formato in ("%d/%m/%Y %H:%M", "%d/%m/%Y"):
+        try:
+            return datetime.strptime(texto, formato).strftime("%Y-%m-%d %H:%M")
+        except ValueError:
+            pass
+    return ""
+
+
+def leer_csv(ruta):
+    if not ruta.exists():
+        return []
+    with open(ruta, newline="", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+
+def escribir_csv(ruta, filas, campos):
+    with open(ruta, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=campos, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(filas)
+
+
+def _poner(r, campo, valor, reemplazar=False):
+    if valor in (None, ""):
+        return
+    if reemplazar or not r.get(campo):
+        r[campo] = valor
+
+
+def actualizar_historico_buques(historico, resultado, ahora):
+    """historico: dict viaje -> renglón. Se modifica en su lugar."""
+    actuales = {}
+    for b in resultado["buques"]:
+        if not b.get("viaje"):
+            continue
+        actuales[b["viaje"]] = b["estatus"]
+        r = historico.setdefault(b["viaje"], {"viaje": b["viaje"]})
+        _poner(r, "buque", b["buque"])
+        _poner(r, "pais", b["pais"])
+        _poner(r, "eslora_m", b["eslora_m"])
+        _poner(r, "naviera", b["naviera"])
+        _poner(r, "carga", b["carga"], reemplazar=True)
+        if b["terminal"] != "Por asignar":
+            _poner(r, "terminal", b["terminal"], reemplazar=True)
+        if b["muelle"] not in ("Por asignar", "Fondeadero"):
+            _poner(r, "muelle", b["muelle"], reemplazar=True)
+        if b["estatus"] == "Fondeado":
+            _poner(r, "fecha_fondeo", a_iso(b["eta"]))
+            _poner(r, "motivo_fondeo", b["motivo_fondeo"])
+        else:
+            _poner(r, "eta", a_iso(b["eta"]), reemplazar=True)
+            _poner(r, "etf", a_iso(b["etf"]), reemplazar=True)
+        if b["estatus"] == "Atracado":
+            _poner(r, "fecha_atraque", a_iso(b["atraque"]))
+        r["ultimo_estatus"] = b["estatus"]
+        r["fecha_salida_aprox"] = ""
+        r["servicio"] = "si" if b["servicio"] else "no"
+        _poner(r, "primera_vez_visto", ahora)
+        r["ultima_vez_visto"] = ahora
+
+    # Si un buque estaba atracado y ya no aparece en ninguna lista, zarpó.
+    paginas_ok = {"programados", "atracados", "fondeados"} <= set(resultado["leidas"])
+    if paginas_ok:
+        for viaje, r in historico.items():
+            if r.get("ultimo_estatus") == "Atracado" and viaje not in actuales:
+                r["ultimo_estatus"] = "Zarpó"
+                r["fecha_salida_aprox"] = r.get("ultima_vez_visto", "")
+
+    # Datos de la página Histórico de MediPort (ETA y ETF ya registrados).
+    for h in resultado["historico_mediport"]:
+        r = historico.setdefault(h["viaje"], {"viaje": h["viaje"]})
+        for campo in ("buque", "pais", "eslora_m", "trb", "terminal", "naviera"):
+            _poner(r, campo, h[campo])
+        if h["viaje"] not in actuales:
+            _poner(r, "eta", h["eta"], reemplazar=True)
+            _poner(r, "etf", h["etf"], reemplazar=True)
+        _poner(r, "ultimo_estatus", "Registrado en histórico")
+        _poner(r, "servicio", "no")
+
+
+def actualizar_historico_puerto(eventos_previos, tabla_bitacora):
+    vistos = {(e["bahia"], e["evento"], e["fecha"], e["hora"]) for e in eventos_previos}
+    for f in filas_a_dicts(tabla_bitacora):
+        e = {
+            "bahia": f.get("BAHIA", ""), "evento": f.get("EVENTO", ""),
+            "motivo": f.get("MOTIVO", ""), "fecha": f.get("FECHA", ""), "hora": f.get("HORA", ""),
+        }
+        clave = (e["bahia"], e["evento"], e["fecha"], e["hora"])
+        if not e["evento"] or clave in vistos:
+            continue
+        vistos.add(clave)
+        ev = e["evento"].upper()
+        e["tipo"] = "Apertura" if ev.startswith("APERTURA") else "Cierre" if ev.startswith("CIERRE") else "Otro"
+        e["navegacion"] = "Mayor" if "MAYOR" in ev else "Menor" if "MENOR" in ev else ""
+        e["fecha_hora"] = a_iso(f"{e['fecha']} {e['hora']}")
+        eventos_previos.append(e)
+    eventos_previos.sort(key=lambda e: e.get("fecha_hora", ""), reverse=True)
+    return eventos_previos
 
 
 # ----------------------------------------------------------------------
@@ -321,11 +529,14 @@ def extraer():
 # ----------------------------------------------------------------------
 def guardar(resultado):
     CARPETA.mkdir(exist_ok=True)
-    resultado["actualizado"] = datetime.now(ZONA).strftime("%Y-%m-%d %H:%M")
-    resultado["fuente"] = "MediPort · tableros públicos del Puerto de Veracruz"
+    ahora = datetime.now(ZONA).strftime("%Y-%m-%d %H:%M")
+    tabla_bitacora = (resultado["puerto"] or {}).pop("tabla", None)
 
+    salida = {k: v for k, v in resultado.items() if k not in ("historico_mediport", "leidas")}
+    salida["actualizado"] = ahora
+    salida["fuente"] = "MediPort · tableros públicos del Puerto de Veracruz"
     (CARPETA / "buques.json").write_text(
-        json.dumps(resultado, ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(salida, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     if resultado["buques"]:
         with open(CARPETA / "buques.csv", "w", newline="", encoding="utf-8-sig") as f:
@@ -333,12 +544,34 @@ def guardar(resultado):
             w.writeheader()
             w.writerows(resultado["buques"])
 
+    # Histórico de buques
+    ruta_b = CARPETA / "historico_buques.csv"
+    historico = {r["viaje"]: r for r in leer_csv(ruta_b)}
+    actualizar_historico_buques(historico, resultado, ahora)
+    filas = sorted(historico.values(), key=lambda r: r.get("eta") or r.get("primera_vez_visto") or "", reverse=True)
+    escribir_csv(ruta_b, filas, CAMPOS_HIST_BUQUES)
+
+    # Histórico del puerto
+    if tabla_bitacora:
+        ruta_p = CARPETA / "historico_puerto.csv"
+        eventos = actualizar_historico_puerto(leer_csv(ruta_p), tabla_bitacora)
+        escribir_csv(ruta_p, eventos, CAMPOS_HIST_PUERTO)
+
 
 def main():
-    resultado = extraer()
+    desde_txt = os.environ.get("HISTORICO_DESDE", "").strip()
+    historico_desde = None
+    if desde_txt:
+        historico_desde = datetime.strptime(desde_txt, "%d/%m/%Y")
+        print(f"Llenando histórico desde {desde_txt}")
+    # La primera vez (o al llenar histórico) se lee toda la bitácora del puerto.
+    primera_vez = not (CARPETA / "historico_puerto.csv").exists()
+    paginas_bitacora = 60 if (primera_vez or historico_desde) else 4
+
+    resultado = extraer(paginas_bitacora=paginas_bitacora, historico_desde=historico_desde)
     total = len(resultado["buques"])
     print(f"Buques leídos: {total}  ·  Puerto: {(resultado['puerto'] or {}).get('estatus')}")
-    if total == 0 and resultado["puerto"] is None:
+    if total == 0 and resultado["puerto"] is None and not resultado["historico_mediport"]:
         # Nada funcionó: no sobrescribimos los datos anteriores.
         print("No se obtuvo ningún dato; se conservan los anteriores.", file=sys.stderr)
         sys.exit(1)
