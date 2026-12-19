@@ -223,12 +223,16 @@ def convertir_bitacora(tabla):
 # Lectura con el navegador
 # ----------------------------------------------------------------------
 JS_LEER_TABLA = """
-t => ({
-  encabezados: [...t.querySelectorAll('thead th')].map(x => x.innerText.trim()),
-  filas: [...t.querySelectorAll('tbody tr')]
-           .map(tr => [...tr.querySelectorAll('td, th')].map(x => x.innerText.trim()))
-           .filter(f => f.length > 1)
-})
+t => {
+  const trs = [...t.querySelectorAll('tr')];
+  const enc = trs.find(tr => tr.querySelector('th'));
+  return {
+    encabezados: enc ? [...enc.querySelectorAll('th, td')].map(x => x.innerText.trim()) : [],
+    filas: trs.filter(tr => tr !== enc && tr.querySelector('td'))
+              .map(tr => [...tr.querySelectorAll('td, th')].map(x => x.innerText.trim()))
+              .filter(f => f.length > 1)
+  };
+}
 """
 
 
@@ -237,7 +241,7 @@ def buscar_tabla(page, encabezado):
     tablas = page.locator("table")
     for i in range(tablas.count()):
         t = tablas.nth(i)
-        textos = [limpiar(x).upper() for x in t.locator("thead th").all_inner_texts()]
+        textos = [limpiar(x).upper() for x in t.locator("th").all_inner_texts()]
         if encabezado in textos:
             return t
     raise RuntimeError(f"No se encontró una tabla con la columna {encabezado}")
@@ -333,7 +337,13 @@ def convertir_historico_mediport(tabla):
     return salida
 
 
-def leer_historico_mediport(page, desde, hasta, dias_por_busqueda=7):
+JS_TABLA_HISTORICO = """() => {
+  const t = [...document.querySelectorAll('table')].find(x => x.innerText.includes('TRB'));
+  return t ? t.innerHTML : '';
+}"""
+
+
+def leer_historico_mediport(page, desde, hasta, errores, dias_por_busqueda=7):
     """Busca en la página Histórico de MediPort por bloques de fechas."""
     page.goto(PAGINAS["historico"], wait_until="domcontentloaded", timeout=90_000)
     page.wait_for_selector("input[placeholder='Fecha Inicial']", timeout=90_000)
@@ -344,12 +354,14 @@ def leer_historico_mediport(page, desde, hasta, dias_por_busqueda=7):
         page.fill("input[placeholder='Fecha Inicial']", inicio.strftime("%d/%m/%Y"))
         page.fill("input[placeholder='Fecha Final']", fin.strftime("%d/%m/%Y"))
         page.keyboard.press("Escape")
+        antes = page.evaluate(JS_TABLA_HISTORICO)
         page.get_by_role("button", name="Buscar").click()
+        # Esperar a que MediPort cambie la tabla con los resultados nuevos.
         try:
-            page.wait_for_load_state("networkidle", timeout=60_000)
+            page.wait_for_function(f"prev => ({JS_TABLA_HISTORICO})() !== prev", arg=antes, timeout=45_000)
         except Exception:
-            pass
-        page.wait_for_timeout(2000)
+            pass  # si no cambió (p. ej. 0 resultados dos veces seguidas), se lee lo que haya
+        page.wait_for_timeout(1500)
         try:
             tabla = buscar_tabla(page, "TRB")
             nuevas = convertir_historico_mediport(leer_con_paginas(page, tabla))
@@ -357,6 +369,7 @@ def leer_historico_mediport(page, desde, hasta, dias_por_busqueda=7):
             print(f"    histórico {inicio:%d/%m/%Y}-{fin:%d/%m/%Y}: {len(nuevas)}")
         except Exception as e:
             print(f"    histórico {inicio:%d/%m/%Y}-{fin:%d/%m/%Y}: error {e}", file=sys.stderr)
+            errores.append(f"historico {inicio:%d/%m/%Y}-{fin:%d/%m/%Y}: {str(e)[:120]}")
         inicio = fin + timedelta(days=1)
     return filas
 
@@ -400,7 +413,7 @@ def extraer(paginas_bitacora=4, historico_desde=None):
         hoy = datetime.now(ZONA).replace(tzinfo=None)
         desde = historico_desde or (hoy - timedelta(days=3))
         try:
-            resultado["historico_mediport"] = leer_historico_mediport(page, desde, hoy)
+            resultado["historico_mediport"] = leer_historico_mediport(page, desde, hoy, resultado["errores"])
             print(f"OK  historico ({len(resultado['historico_mediport'])} renglones)")
         except Exception as e:
             print(f"ERR historico: {e}", file=sys.stderr)
