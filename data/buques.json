@@ -146,6 +146,24 @@
     },
     {
       "estatus": "Por arribar",
+      "viaje": "261914",
+      "buque": "ARDMORE SEAVALI",
+      "muelle": "Por asignar",
+      "terminal": "PEMX",
+      "naviera": "PEMEX LOGISTICA",
+      "carga": "COMBUSTIBLE (FLUIDO)",
+      "eta": "20/12/2026 05:00",
+      "etf": "22/12/2026 06:00",
+      "atraque": "",
+      "pais": "ISLAS MARSHALL",
+      "eslora_m": 183.0,
+      "calado_m": 9.45,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
       "viaje": "261767",
       "buque": "BOSPORUS HIGHWA",
       "muelle": "1 N / 6 N / 7 E",
@@ -1339,6 +1357,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-19 12:19",
+  "actualizado": "2026-12-19 13:05",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
