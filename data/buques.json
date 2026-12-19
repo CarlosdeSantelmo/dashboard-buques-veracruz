@@ -20,6 +20,24 @@
     },
     {
       "estatus": "Por arribar",
+      "viaje": "261912",
+      "buque": "RICH RAINBOW",
+      "muelle": "Por asignar",
+      "terminal": "ESJ RENOVA",
+      "naviera": "ERNESTO VARGAS OROZCO",
+      "carga": "COMBUSTIBLE (FLUIDO)",
+      "eta": "19/12/2026 10:00",
+      "etf": "20/12/2026 10:00",
+      "atraque": "",
+      "pais": "PANAMA",
+      "eslora_m": 182.5,
+      "calado_m": 10.8,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
       "viaje": "261905",
       "buque": "MEXICO EXPRESS",
       "muelle": "13 BAHIA NORTE / 14 BAHIA NORTE",
@@ -1021,7 +1039,7 @@
       "atraque": "19/12/2026 5:13",
       "pais": "",
       "eslora_m": 171.9,
-      "calado_m": 8.4,
+      "calado_m": 8.0,
       "toneladas": "350/350",
       "motivo_fondeo": "",
       "servicio": false
@@ -1093,7 +1111,7 @@
       "atraque": "18/12/2026 17:21",
       "pais": "",
       "eslora_m": 299.18,
-      "calado_m": 10.6,
+      "calado_m": 12.0,
       "toneladas": "1000/1000",
       "motivo_fondeo": "",
       "servicio": false
@@ -1339,6 +1357,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-19 10:22",
+  "actualizado": "2026-12-19 10:47",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
