@@ -609,25 +609,39 @@ def guardar(resultado):
         escribir_csv(ruta_p, eventos, CAMPOS_HIST_PUERTO)
 
 
+RESULTADO_TEMPORAL = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "resultado_mediport.json"
+
+
 def main():
-    desde_txt = os.environ.get("HISTORICO_DESDE", "").strip()
-    historico_desde = None
-    if desde_txt:
-        historico_desde = datetime.strptime(desde_txt, "%d/%m/%Y")
-        print(f"Llenando histórico desde {desde_txt}")
-    # La primera vez (o al llenar histórico) se lee toda la bitácora del puerto.
-    primera_vez = not (CARPETA / "historico_puerto.csv").exists()
-    paginas_bitacora = 60 if (primera_vez or historico_desde) else 4
+    """MODO=extraer: solo lee MediPort y deja el resultado en un archivo temporal.
+    MODO=guardar: combina ese resultado con los datos más recientes del repositorio.
+    Sin MODO: hace las dos cosas (para correrlo a mano)."""
+    modo = os.environ.get("MODO", "").strip().lower()
 
-    resultado = extraer(paginas_bitacora=paginas_bitacora, historico_desde=historico_desde)
-    total = len(resultado["buques"])
-    print(f"Buques leídos: {total}  ·  Puerto: {(resultado['puerto'] or {}).get('estatus')}")
-    if total == 0 and resultado["puerto"] is None and not resultado["historico_mediport"]:
-        # Nada funcionó: no sobrescribimos los datos anteriores.
-        print("No se obtuvo ningún dato; se conservan los anteriores.", file=sys.stderr)
-        sys.exit(1)
+    if modo in ("", "extraer"):
+        desde_txt = os.environ.get("HISTORICO_DESDE", "").strip()
+        historico_desde = None
+        if desde_txt:
+            historico_desde = datetime.strptime(desde_txt, "%d/%m/%Y")
+            print(f"Llenando histórico desde {desde_txt}")
+        # La primera vez (o al llenar histórico) se lee toda la bitácora del puerto.
+        primera_vez = not (CARPETA / "historico_puerto.csv").exists()
+        paginas_bitacora = 60 if (primera_vez or historico_desde) else 4
+
+        resultado = extraer(paginas_bitacora=paginas_bitacora, historico_desde=historico_desde)
+        total = len(resultado["buques"])
+        print(f"Buques leídos: {total}  ·  Puerto: {(resultado['puerto'] or {}).get('estatus')}")
+        if total == 0 and resultado["puerto"] is None and not resultado["historico_mediport"]:
+            # Nada funcionó: no sobrescribimos los datos anteriores.
+            print("No se obtuvo ningún dato; se conservan los anteriores.", file=sys.stderr)
+            sys.exit(1)
+        if modo == "extraer":
+            RESULTADO_TEMPORAL.write_text(json.dumps(resultado, ensure_ascii=False), encoding="utf-8")
+            return
+    else:
+        resultado = json.loads(RESULTADO_TEMPORAL.read_text(encoding="utf-8"))
+
     guardar(resultado)
-
 
 if __name__ == "__main__":
     main()
