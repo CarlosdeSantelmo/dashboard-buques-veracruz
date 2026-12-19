@@ -120,6 +120,37 @@ def grupo_carga(carga):
     return "Otros"
 
 
+# Línea naviera según el nombre del buque. MediPort solo publica la agencia
+# que representa al buque en Veracruz; la línea se deduce del nombre.
+# "(probable)" = patrón de nombres típico de esa línea, no confirmado.
+LINEAS_PREFIJO = [
+    ("MSC ", "MSC"), ("MAERSK", "Maersk"), ("CMA CGM", "CMA CGM"), ("APL ", "CMA CGM (APL)"),
+    ("HAPAG", "Hapag-Lloyd"), ("ONE ", "ONE"), ("OOCL", "OOCL (COSCO)"), ("COSCO", "COSCO"),
+    ("EVER ", "Evergreen"), ("YM ", "Yang Ming"), ("ZIM ", "ZIM"), ("HMM ", "HMM"),
+    ("HYUNDAI ", "HMM"), ("WAN HAI", "Wan Hai"), ("X-PRESS", "X-Press Feeders"),
+    ("SEABOARD", "Seaboard Marine"), ("GLOVIS", "Hyundai Glovis"), ("HOEGH", "Höegh Autoliners"),
+    ("HÖEGH", "Höegh Autoliners"), ("SIEM ", "Siem Car Carriers"), ("GRANDE ", "Grimaldi"),
+    ("BBC ", "BBC Chartering"), ("STOLT", "Stolt Tankers"), ("FEDERAL ", "Fednav"),
+    ("ARDMORE", "Ardmore Shipping"), ("STI ", "Scorpio Tankers"), ("TORM ", "Torm"),
+    ("NAVIOS", "Navios"), ("PEMEX", "Pemex"),
+]
+LINEAS_SUFIJO = [
+    (" LEADER", "NYK (probable)"), (" HIGHWAY", "K Line (probable)"),
+    (" ACE", "MOL (probable)"), (" EXPRESS", "Hapag-Lloyd (probable)"),
+]
+
+
+def linea_naviera(buque):
+    b = (buque or "").upper().strip()
+    for prefijo, linea in LINEAS_PREFIJO:
+        if b.startswith(prefijo):
+            return linea
+    for sufijo, linea in LINEAS_SUFIJO:
+        if b.endswith(sufijo):
+            return linea
+    return ""
+
+
 def corto(fecha):
     return fecha.strftime("%d/%m %H:%M") if pd.notna(fecha) else "—"
 
@@ -167,6 +198,7 @@ def vista_tiempo_real(datos, ahora):
     df["eta_dt"] = df["eta"].map(a_fecha)
     df["etf_dt"] = df["etf"].map(a_fecha)
     df["grupo"] = df["carga"].map(grupo_carga)
+    df["linea"] = df["buque"].map(linea_naviera)
 
     # --- Estatus del puerto ---
     puerto = datos.get("puerto") or {}
@@ -256,7 +288,7 @@ def vista_tiempo_real(datos, ahora):
     with st.container(border=True):
         st.markdown("#### Programación de buques")
         f1, f2, f3 = st.columns([2, 1, 1])
-        texto_buscar = f1.text_input("Buscar", placeholder="Buque, naviera o terminal")
+        texto_buscar = f1.text_input("Buscar", placeholder="Buque, línea, agencia o terminal")
         estatus_sel = f2.multiselect("Estatus", ["Atracado", "Por arribar", "Fondeado"],
                                      default=["Atracado", "Por arribar", "Fondeado"])
         cargas_sel = f3.multiselect("Tipo de carga", sorted(base["grupo"].unique()), placeholder="Todas")
@@ -270,6 +302,7 @@ def vista_tiempo_real(datos, ahora):
                 tabla["buque"].str.upper().str.contains(t, regex=False)
                 | tabla["naviera"].str.upper().str.contains(t, regex=False)
                 | tabla["terminal"].str.upper().str.contains(t, regex=False)
+                | tabla["linea"].str.upper().str.contains(t, regex=False)
             ]
 
         orden = {"Atracado": 0, "Por arribar": 1, "Fondeado": 2}
@@ -279,6 +312,7 @@ def vista_tiempo_real(datos, ahora):
 
         vista = pd.DataFrame({
             "Buque": tabla["buque"],
+            "Línea naviera": tabla["linea"].replace("", "—"),
             "Muelle": tabla["muelle"],
             "Terminal / maniobrista": tabla["terminal"].replace("", "—"),
             "Agencia naviera": tabla["naviera"],
@@ -407,23 +441,27 @@ def vista_historico():
                        .fillna(a_fecha_iso(b["fecha_fondeo"]))
                        .fillna(a_fecha_iso(b["primera_vez_visto"])))
         b["grupo"] = b["carga"].map(lambda c: grupo_carga(c) if c else "Sin dato")
+        b["linea"] = b["buque"].map(linea_naviera).replace("", "Sin identificar")
         b = b[(b["eta_dt"] >= desde) & (b["eta_dt"] < hasta)]
 
-        f1, f2, f3, f4 = st.columns([2, 1.3, 1.3, 1.2])
-        buscar = f1.text_input("Buscar", placeholder="Buque, viaje, naviera o terminal", key="hist_buscar")
-        navieras = f2.multiselect("Naviera", sorted(n for n in b["naviera"].unique() if n), key="hist_nav", placeholder="Todas")
-        cargas = f3.multiselect("Tipo de carga", sorted(b["grupo"].unique()), key="hist_carga", placeholder="Todas")
-        sin_servicio = f4.toggle("Ocultar servicio", value=True, key="hist_serv")
+        f1, f2, f3, f4, f5 = st.columns([1.8, 1.2, 1.3, 1.2, 1])
+        buscar = f1.text_input("Buscar", placeholder="Buque, viaje, línea, agencia o terminal", key="hist_buscar")
+        lineas = f2.multiselect("Línea naviera", sorted(b["linea"].unique()), key="hist_linea", placeholder="Todas")
+        navieras = f3.multiselect("Agencia naviera", sorted(n for n in b["naviera"].unique() if n), key="hist_nav", placeholder="Todas")
+        cargas = f4.multiselect("Tipo de carga", sorted(b["grupo"].unique()), key="hist_carga", placeholder="Todas")
+        sin_servicio = f5.toggle("Ocultar servicio", value=True, key="hist_serv")
 
         if sin_servicio:
             b = b[b["servicio"] != "si"]
+        if lineas:
+            b = b[b["linea"].isin(lineas)]
         if navieras:
             b = b[b["naviera"].isin(navieras)]
         if cargas:
             b = b[b["grupo"].isin(cargas)]
         if buscar:
             t = buscar.upper()
-            b = b[b[["buque", "viaje", "naviera", "terminal"]].apply(
+            b = b[b[["buque", "viaje", "naviera", "terminal", "linea"]].apply(
                 lambda fila: fila.str.upper().str.contains(t, regex=False)).any(axis=1)]
 
         atraque = a_fecha_iso(b["fecha_atraque"])
@@ -431,7 +469,8 @@ def vista_historico():
         estadia = ((salida - atraque).dt.total_seconds() / 86400).dropna()
         kpis = [
             ("Buques en el periodo", len(b), "#0B5CAD", "según su ETA"),
-            ("Navieras", b["naviera"].replace("", pd.NA).nunique(), "#3D4A5C", "distintas"),
+            ("Líneas navieras", b.loc[b["linea"] != "Sin identificar", "linea"].str.replace(" (probable)", "", regex=False).nunique(),
+             "#3D4A5C", f'{b["naviera"].replace("", pd.NA).nunique()} agencias navieras'),
             ("Fondeos registrados", int((b["fecha_fondeo"] != "").sum()), "#B45309", "buques que esperaron en fondeadero"),
             ("Estadía promedio en muelle", f"{estadia.mean():.1f} d" if len(estadia) else "—", "#12804A",
              f"de {len(estadia)} buques con atraque y salida registrados"),
@@ -453,7 +492,8 @@ def vista_historico():
         vista = pd.DataFrame({
             "Viaje": b["viaje"],
             "Buque": b["buque"],
-            "Naviera": b["naviera"],
+            "Línea naviera": b["linea"],
+            "Agencia naviera": b["naviera"],
             "Terminal / maniobrista": b["terminal"],
             "Tipo de carga": b["carga"],
             "Muelle": b["muelle"],
