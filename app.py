@@ -67,7 +67,8 @@ st.markdown(
       .barra { display:grid; grid-template-columns:170px 1fr 36px; gap:12px; align-items:center; font-size:13px; margin-bottom:9px; }
       .barra .fondo { height:14px; background:#EEF1F5; border-radius:7px; }
       .barra .lleno { height:14px; background:#0B5CAD; border-radius:7px; }
-      .muelles { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+      .muelles { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:8px; }
+      .barras { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); column-gap:40px; }
       .muelle { background:#0B5CAD; color:#fff; border-radius:8px; padding:8px 10px; font-size:12px; }
       .muelle b { display:block; font-size:13px; }
       .muelle.libre { background:#E3E8EF; color:#2F3B4C; }
@@ -399,7 +400,9 @@ def vista_tiempo_real(datos, ahora):
     st.write("")
 
     # --- Tipo de carga y muelles ---
-    izq, der = st.columns([1.3, 1])
+    # Muelles a todo lo ancho (horizontal) y, debajo, el tipo de carga en dos columnas.
+    st.markdown(tarjeta_muelles(df[df["estatus"] == "Atracado"]), unsafe_allow_html=True)
+    st.write("")
     conteo = base["grupo"].value_counts()
     maximo = int(conteo.max()) if not conteo.empty else 1
     barras = "".join(
@@ -407,9 +410,8 @@ def vista_tiempo_real(datos, ahora):
         f'<div class="lleno" style="width:{n / maximo * 100:.0f}%"></div></div><b>{n}</b></div>'
         for g, n in conteo.items()
     )
-    izq.markdown(f'<div class="tarjeta"><h3>Buques por tipo de carga</h3>{barras}</div>', unsafe_allow_html=True)
-
-    der.markdown(tarjeta_muelles(df[df["estatus"] == "Atracado"]), unsafe_allow_html=True)
+    st.markdown(f'<div class="tarjeta"><h3>Buques por tipo de carga</h3><div class="barras">{barras}</div></div>',
+                unsafe_allow_html=True)
 
     st.write("")
 
