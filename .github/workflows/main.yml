@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/30 * * * *"   # cada 30 minutos (hora UTC)
   workflow_dispatch:          # botón "Run workflow" para correrlo a mano
+    inputs:
+      historico_desde:
+        description: "Opcional: llenar histórico desde esta fecha (dd/mm/aaaa). Déjalo vacío para una corrida normal."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -15,7 +20,7 @@ concurrency:
 jobs:
   extraer:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 90
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v4
@@ -33,6 +38,8 @@ jobs:
           python -m playwright install --with-deps chromium
 
       - name: Extraer datos de MediPort
+        env:
+          HISTORICO_DESDE: ${{ github.event.inputs.historico_desde }}
         run: python extraer_mediport.py
 
       - name: Guardar los datos en el repositorio
