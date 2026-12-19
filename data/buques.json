@@ -1100,24 +1100,6 @@
     },
     {
       "estatus": "Atracado",
-      "viaje": "261790",
-      "buque": "MSC ARICA",
-      "muelle": "14 BAHIA NORTE",
-      "terminal": "ICAVE",
-      "naviera": "MSC",
-      "carga": "CONTENEDORES ESPECIALIZADA",
-      "eta": "17/12/2026 04:00",
-      "etf": "17/12/2026 16:00",
-      "atraque": "18/12/2026 17:21",
-      "pais": "",
-      "eslora_m": 299.18,
-      "calado_m": 12.0,
-      "toneladas": "1000/1000",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Atracado",
       "viaje": "261743",
       "buque": "LMZ VEGA",
       "muelle": "9 SUR",
@@ -1357,6 +1339,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-19 11:22",
+  "actualizado": "2026-12-19 11:52",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
