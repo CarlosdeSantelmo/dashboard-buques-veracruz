@@ -6,6 +6,7 @@ Grupo CSI · Datos públicos de MediPort (actualizados cada 30 min por GitHub Ac
 import base64
 import html
 import json
+import re
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -69,6 +70,12 @@ st.markdown(
       .muelles { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
       .muelle { background:#0B5CAD; color:#fff; border-radius:8px; padding:8px 10px; font-size:12px; }
       .muelle b { display:block; font-size:13px; }
+      .muelle.libre { background:#E3E8EF; color:#2F3B4C; }
+      .bahia { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#4A5568; margin:12px 0 6px; }
+      .muelle span { font-size:11px; }
+      .leyenda { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; font-size:12px; color:#4A5568; margin:-4px 0 10px; }
+      .leyenda .c { width:12px; height:12px; border-radius:3px; display:inline-block; margin-right:-8px; }
+      .leyenda .azul { background:#0B5CAD; } .leyenda .gris { background:#C3CCD8; }
       .pie { font-size:12px; color:#5A6578; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; margin-top:12px; }
     </style>
     """,
@@ -150,6 +157,135 @@ def linea_naviera(buque):
             return linea
     return ""
 
+
+def separar_muelles(texto):
+    partes = []
+    for p in str(texto or "").split("/"):
+        p = re.sub(r"\(.*?\)", "", p.replace("*", "")).strip()
+        p = re.sub(r"\s+", " ", p)
+        if p and p.upper() not in ("POR ASIGNAR", "FONDEADERO"):
+            partes.append(p)
+    return partes
+
+
+def orden_muelle(nombre):
+    m = re.match(r"(\d+)\s*(.*)", nombre)
+    return (0, int(m.group(1)), m.group(2)) if m else (1, 0, nombre)
+
+
+# Posiciones de atraque oficiales: Reglas de Operación del Puerto de Veracruz
+# (autorizadas el 31/03/2025), Regla 40. (bahía, clave, nombre, carga prioritaria)
+MUELLES_OFICIALES = [
+    ("Bahía Norte", "N10", "Muelle 10", "Hidrocarburos"),
+    ("Bahía Norte", "N11", "Muelle 11", "Carga mixta"),
+    ("Bahía Norte", "N12", "Muelle 12", "Carga mixta"),
+    ("Bahía Norte", "N13", "Muelle 13", "Contenedores"),
+    ("Bahía Norte", "N14", "Muelle 14", "Contenedores"),
+    ("Bahía Norte", "N15", "Muelle 15", "Contenedores"),
+    ("Bahía Norte", "N16", "Muelle 16", "Granel agrícola"),
+    ("Bahía Norte", "N17", "Muelle 17", "Granel mineral"),
+    ("Bahía Sur", "1 SUR", "1 Sur", "Carga general"),
+    ("Bahía Sur", "1 NORTE", "1 Norte", "Autos"),
+    ("Bahía Sur", "2 SUR", "2 Sur", "Carga general"),
+    ("Bahía Sur", "2 NORTE", "2 Norte", "Carga general"),
+    ("Bahía Sur", "4 SUR RINCON", "4 Sur Rincón", "Granel mineral"),
+    ("Bahía Sur", "4 SUR PUNTA", "4 Sur Punta", "Granel mineral"),
+    ("Bahía Sur", "4 NORTE RINCON", "4 Norte Rincón", "Granel agrícola"),
+    ("Bahía Sur", "4 NORTE PUNTA", "4 Norte Punta", "Granel agrícola"),
+    ("Bahía Sur", "4 ESTE", "4 Este", "Carga general"),
+    ("Bahía Sur", "5 SUR", "5 Sur", "Carga general"),
+    ("Bahía Sur", "5 NORTE", "5 Norte", "Granel agrícola"),
+    ("Bahía Sur", "6 SUR", "6 Sur", "Granel mineral"),
+    ("Bahía Sur", "6 NORTE", "6 Norte", "Autos"),
+    ("Bahía Sur", "7 SUR", "7 Sur", "Contenedores"),
+    ("Bahía Sur", "7 ESTE", "7 Este", "Fluidos"),
+    ("Bahía Sur", "CEMENTOS", "Cementos", "Fluidos"),
+    ("Bahía Sur", "8 OESTE", "8 Oeste", "Granel agrícola"),
+    ("Bahía Sur", "8 ESTE", "8 Este", "Granel agrícola"),
+    ("Bahía Sur", "9 SUR", "9 Sur", "Autos"),
+    ("Bahía Sur", "9 NORTE", "9 Norte", "Cabotaje"),
+    ("Bahía Sur", "TNG", "Talleres Navales", "Reparaciones"),
+    ("Bahía Sur", "PEMEX", "PEMEX", "Hidrocarburos"),
+    ("Bahía Sur", "TURISTICO", "Turístico", "Cruceros"),
+]
+SUFIJOS = {"S": "SUR", "SUR": "SUR", "N": "NORTE", "NORTE": "NORTE", "E": "ESTE", "ESTE": "ESTE",
+           "O": "OESTE", "OESTE": "OESTE", "W": "OESTE", "SP": "SUR PUNTA", "SR": "SUR RINCON",
+           "NP": "NORTE PUNTA", "NR": "NORTE RINCON"}
+
+
+def clave_muelle(nombre):
+    """Convierte el nombre de MediPort ('4 NP', '13 BAHIA NORTE', 'CEM') a la clave oficial."""
+    u = re.sub(r"\s+", " ", str(nombre or "").upper().replace("Í", "I").replace("Ó", "O")).strip()
+    m = re.fullmatch(r"(\d+) ?BAHIA NORTE", u)
+    if m:
+        return f"N{int(m.group(1))}"
+    m = re.fullmatch(r"(\d+) ?([A-Z]+)", u)
+    if m and m.group(2) in SUFIJOS:
+        return f"{int(m.group(1))} {SUFIJOS[m.group(2)]}"
+    if u.startswith("CEM"):
+        return "CEMENTOS"
+    if u.startswith("PEMEX"):
+        return "PEMEX"
+    if u.startswith(("TURIST", "CRUCER")):
+        return "TURISTICO"
+    if u.startswith(("DIQUE", "REP. NAV", "REP NAV", "TNG", "TALLER")):
+        return "TNG"
+    return u
+
+
+def tarjeta_muelles(atracados_todos):
+    """Las posiciones oficiales del puerto: ocupadas en azul y libres en gris."""
+    ocultar_servicio = st.session_state.get("ocultar_servicio", True)
+    ocupados = {}
+    for r in atracados_todos.itertuples():
+        # Con el interruptor activo, los remolcadores y barcazas no se nombran,
+        # pero el muelle sí cuenta como ocupado.
+        nombre = "" if (ocultar_servicio and r.servicio) else r.buque.title()
+        for m in separar_muelles(r.muelle):
+            ocupados.setdefault(clave_muelle(m), []).append(nombre)
+
+    # Último buque conocido de cada muelle (aprendido en data/muelles.csv)
+    ultimo = {}
+    catalogo = cargar_csv("muelles.csv")
+    if not catalogo.empty:
+        for r in catalogo.sort_values("ultima_vez_ocupado").itertuples():
+            if r.ultimo_buque:
+                ultimo[clave_muelle(r.muelle)] = (r.ultimo_buque.title(), r.ultima_vez_ocupado)
+
+    oficiales = {clave for _, clave, _, _ in MUELLES_OFICIALES}
+    secciones, n_ocup, n_libre = [], 0, 0
+    for bahia in ("Bahía Norte", "Bahía Sur"):
+        tarjetas = []
+        for b, clave, nombre, carga in MUELLES_OFICIALES:
+            if b != bahia or (ocultar_servicio and clave == "TNG"):
+                continue
+            if clave in ocupados:
+                n_ocup += 1
+                buques = " · ".join(n for n in ocupados[clave] if n) or "Embarcación de servicio"
+                tarjetas.append(f'<div class="muelle"><b>{e(nombre)}</b>{e(buques)}'
+                                f'<br><span>{e(carga)}</span></div>')
+            else:
+                n_libre += 1
+                detalle = ""
+                if clave in ultimo:
+                    fecha = pd.to_datetime(ultimo[clave][1], errors="coerce")
+                    detalle = f" · último: {e(ultimo[clave][0])}" + (f", {fecha:%d/%m}" if pd.notna(fecha) else "")
+                tarjetas.append(f'<div class="muelle libre"><b>{e(nombre)}</b>Libre'
+                                f'<br><span>{e(carga)}{detalle}</span></div>')
+        secciones.append(f'<div class="bahia">{bahia}</div><div class="muelles">{"".join(tarjetas)}</div>')
+
+    # Posiciones que MediPort usa y no están en la lista oficial (p. ej. remolcadores)
+    extras = sorted(k for k in ocupados if k not in oficiales)
+    if extras and not ocultar_servicio:
+        tarjetas = "".join(f'<div class="muelle"><b>{e(k.title())}</b>{e(" · ".join(n for n in ocupados[k] if n))}</div>'
+                           for k in extras)
+        secciones.append(f'<div class="bahia">Otras posiciones</div><div class="muelles">{tarjetas}</div>')
+
+    resumen = (f'<div class="leyenda"><span class="c azul"></span>Ocupado ({n_ocup})'
+               f'<span class="c gris"></span>Libre ({n_libre})</div>')
+    return (f'<div class="tarjeta"><h3>Ocupación de muelles</h3>{resumen}{"".join(secciones)}'
+            '<div class="leyenda" style="margin-top:10px">Posiciones de atraque oficiales: Reglas de '
+            'Operación del Puerto de Veracruz, Regla 40.</div></div>')
 
 def corto(fecha):
     return fecha.strftime("%d/%m %H:%M") if pd.notna(fecha) else "—"
@@ -233,7 +369,8 @@ def vista_tiempo_real(datos, ahora):
 
     st.write("")
     ocultar = st.toggle(
-        "Ocultar embarcaciones de servicio (remolcadores, reparaciones, barcazas)", value=True
+        "Ocultar embarcaciones de servicio (remolcadores, reparaciones, barcazas)", value=True,
+        key="ocultar_servicio",
     )
     base = df[~df["servicio"]] if ocultar else df
 
@@ -272,15 +409,7 @@ def vista_tiempo_real(datos, ahora):
     )
     izq.markdown(f'<div class="tarjeta"><h3>Buques por tipo de carga</h3>{barras}</div>', unsafe_allow_html=True)
 
-    tarjetas = "".join(
-        f'<div class="muelle"><b>{e(r.muelle)}</b>{e(r.buque.title())}</div>'
-        for r in atracados.sort_values("muelle").itertuples()
-    )
-    der.markdown(
-        f'<div class="tarjeta"><h3>Ocupación de muelles</h3><div class="muelles">'
-        f'{tarjetas or "Sin buques atracados"}</div></div>',
-        unsafe_allow_html=True,
-    )
+    der.markdown(tarjeta_muelles(df[df["estatus"] == "Atracado"]), unsafe_allow_html=True)
 
     st.write("")
 

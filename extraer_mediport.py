@@ -13,6 +13,7 @@ y guarda el resultado en data/buques.json y data/buques.csv.
 Además lleva dos registros históricos que se acumulan y nunca se borran:
   - data/historico_buques.csv  (un renglón por viaje)
   - data/historico_puerto.csv  (cada apertura y cierre del puerto)
+  - data/muelles.csv           (todos los muelles vistos, para marcar los libres)
 El histórico de buques también se completa con la página "Histórico de
 buques" de MediPort. Para llenar meses anteriores, corre la tarea a mano
 con la fecha de inicio (variable HISTORICO_DESDE, formato dd/mm/aaaa).
@@ -538,6 +539,36 @@ def actualizar_historico_puerto(eventos_previos, tabla_bitacora):
 
 
 # ----------------------------------------------------------------------
+# Catálogo de muelles (se aprende solo)
+# ----------------------------------------------------------------------
+CAMPOS_MUELLES = ["muelle", "ultimo_buque", "ultima_vez_ocupado", "solo_servicio", "primera_vez_visto"]
+
+
+def separar_muelles(texto):
+    """'13 BAHIA NORTE / 14 BAHIA NORTE' -> ['13 BAHIA NORTE', '14 BAHIA NORTE']"""
+    partes = []
+    for p in (texto or "").split("/"):
+        p = limpiar(re.sub(r"\(.*?\)", "", p.replace("*", "")))
+        if p and p.upper() not in ("POR ASIGNAR", "FONDEADERO"):
+            partes.append(p)
+    return partes
+
+
+def actualizar_muelles(muelles, resultado, ahora):
+    """muelles: dict nombre -> renglón. Se modifica en su lugar."""
+    for b in resultado["buques"]:
+        if b["estatus"] not in ("Atracado", "Por arribar"):
+            continue
+        for m in separar_muelles(b["muelle"]):
+            r = muelles.setdefault(m, {"muelle": m, "solo_servicio": "si", "primera_vez_visto": ahora})
+            if not b["servicio"]:
+                r["solo_servicio"] = "no"
+            if b["estatus"] == "Atracado":
+                r["ultimo_buque"] = b["buque"]
+                r["ultima_vez_ocupado"] = ahora
+
+
+# ----------------------------------------------------------------------
 # Guardado
 # ----------------------------------------------------------------------
 def guardar(resultado):
@@ -563,6 +594,13 @@ def guardar(resultado):
     actualizar_historico_buques(historico, resultado, ahora)
     filas = sorted(historico.values(), key=lambda r: r.get("eta") or r.get("primera_vez_visto") or "", reverse=True)
     escribir_csv(ruta_b, filas, CAMPOS_HIST_BUQUES)
+
+    # Catálogo de muelles
+    if "atracados" in resultado["leidas"]:
+        ruta_m = CARPETA / "muelles.csv"
+        muelles = {r["muelle"]: r for r in leer_csv(ruta_m)}
+        actualizar_muelles(muelles, resultado, ahora)
+        escribir_csv(ruta_m, sorted(muelles.values(), key=lambda r: r["muelle"]), CAMPOS_MUELLES)
 
     # Histórico del puerto
     if tabla_bitacora:
