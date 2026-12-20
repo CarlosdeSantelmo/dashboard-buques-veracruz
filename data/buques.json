@@ -110,24 +110,6 @@
     },
     {
       "estatus": "Por arribar",
-      "viaje": "261791",
-      "buque": "MSC FIE X",
-      "muelle": "13 BAHIA NORTE / 14 BAHIA NORTE",
-      "terminal": "ICAVE",
-      "naviera": "MSC",
-      "carga": "CONTENEDORES ESPECIALIZADA",
-      "eta": "19/12/2026 14:00",
-      "etf": "20/12/2026 02:00",
-      "atraque": "",
-      "pais": "LIBERIA",
-      "eslora_m": 346.98,
-      "calado_m": 12.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261882",
       "buque": "STAR HIDRA",
       "muelle": "2 N / 2 S",
@@ -1339,6 +1321,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-19 18:17",
+  "actualizado": "2026-12-19 19:24",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
