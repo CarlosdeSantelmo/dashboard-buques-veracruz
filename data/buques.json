@@ -20,24 +20,6 @@
     },
     {
       "estatus": "Por arribar",
-      "viaje": "261905",
-      "buque": "MEXICO EXPRESS",
-      "muelle": "13 BAHIA NORTE / 14 BAHIA NORTE",
-      "terminal": "ICAVE",
-      "naviera": "TRANSPAC",
-      "carga": "CONTENEDORES ESPECIALIZADA",
-      "eta": "20/12/2026 14:30",
-      "etf": "21/12/2026 14:30",
-      "atraque": "",
-      "pais": "ISLAS MARSHALL",
-      "eslora_m": 270.9,
-      "calado_m": 13.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261858",
       "buque": "AETERNO",
       "muelle": "16 BAHIA NORTE",
@@ -140,24 +122,6 @@
       "pais": "PANAMA",
       "eslora_m": 199.97,
       "calado_m": 8.5,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
-      "viaje": "261868",
-      "buque": "CAPE",
-      "muelle": "4 NP / 4 SP",
-      "terminal": "CICE",
-      "naviera": "MARITIMEX",
-      "carga": "GRANEL AGRICOLA CONVENCIONAL",
-      "eta": "20/12/2026 18:00",
-      "etf": "23/12/2026 18:00",
-      "atraque": "",
-      "pais": "ISLAS MARSHALL",
-      "eslora_m": 186.0,
-      "calado_m": 8.0,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -1303,6 +1267,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-20 12:35",
+  "actualizado": "2026-12-20 13:30",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
