@@ -146,6 +146,24 @@
     },
     {
       "estatus": "Por arribar",
+      "viaje": "261821",
+      "buque": "CONTSHIP ART",
+      "muelle": "11 BAHIA NORTE / 12 BAHIA NORTE",
+      "terminal": "CICE O+C",
+      "naviera": "TIERRAMARAIRE",
+      "carga": "CONTENEDORES CONVENCIONAL",
+      "eta": "19/12/2026 18:00",
+      "etf": "20/12/2026 10:00",
+      "atraque": "",
+      "pais": "CHIPRE",
+      "eslora_m": 147.9,
+      "calado_m": 6.2,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
       "viaje": "261868",
       "buque": "CAPE",
       "muelle": "4 NP / 4 SP",
@@ -284,24 +302,6 @@
       "pais": "ISLAS CAIMAN",
       "eslora_m": 304.06,
       "calado_m": 11.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
-      "viaje": "261821",
-      "buque": "CONTSHIP ART",
-      "muelle": "11 BAHIA NORTE / 12 BAHIA NORTE",
-      "terminal": "CICE O+C",
-      "naviera": "TIERRAMARAIRE",
-      "carga": "CONTENEDORES CONVENCIONAL",
-      "eta": "19/12/2026 18:00",
-      "etf": "20/12/2026 10:00",
-      "atraque": "",
-      "pais": "CHIPRE",
-      "eslora_m": 147.9,
-      "calado_m": 7.1,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -1339,6 +1339,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-20 03:01",
+  "actualizado": "2026-12-20 03:57",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
