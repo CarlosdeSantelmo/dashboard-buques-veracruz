@@ -1082,6 +1082,24 @@
     },
     {
       "estatus": "Atracado",
+      "viaje": "261791",
+      "buque": "MSC FIE X",
+      "muelle": "14 BAHIA NORTE",
+      "terminal": "ICAVE",
+      "naviera": "MSC",
+      "carga": "CONTENEDORES ESPECIALIZADA",
+      "eta": "19/12/2026 14:00",
+      "etf": "20/12/2026 02:00",
+      "atraque": "19/12/2026 23:06",
+      "pais": "",
+      "eslora_m": 346.98,
+      "calado_m": 13.2,
+      "toneladas": "1000/1000",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Atracado",
       "viaje": "261743",
       "buque": "LMZ VEGA",
       "muelle": "9 SUR",
@@ -1321,6 +1339,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-19 23:00",
+  "actualizado": "2026-12-19 23:56",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
