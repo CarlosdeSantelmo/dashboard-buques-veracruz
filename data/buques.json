@@ -1118,6 +1118,24 @@
     },
     {
       "estatus": "Fondeado",
+      "viaje": "261868",
+      "buque": "CAPE",
+      "muelle": "Fondeadero",
+      "terminal": "Por asignar",
+      "naviera": "MARITIMEX",
+      "carga": "GRANEL AGRICOLA CONVENCIONAL",
+      "eta": "20/12/2026 14:54",
+      "etf": "",
+      "atraque": "",
+      "pais": "",
+      "eslora_m": null,
+      "calado_m": null,
+      "toneladas": "",
+      "motivo_fondeo": "INSTRUCCIONES DEL NAVIERO",
+      "servicio": false
+    },
+    {
+      "estatus": "Fondeado",
       "viaje": "261775",
       "buque": "NAVIOS CELESTIA",
       "muelle": "Fondeadero",
@@ -1267,6 +1285,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-20 14:45",
+  "actualizado": "2026-12-20 15:32",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
