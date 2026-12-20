@@ -2,24 +2,6 @@
   "buques": [
     {
       "estatus": "Por arribar",
-      "viaje": "261866",
-      "buque": "LE HAVRE EXPRES",
-      "muelle": "13 BAHIA NORTE / 14 BAHIA NORTE",
-      "terminal": "ICAVE",
-      "naviera": "TRANSPAC",
-      "carga": "CONTENEDORES ESPECIALIZADA",
-      "eta": "16/12/2026 18:00",
-      "etf": "17/12/2026 18:00",
-      "atraque": "",
-      "pais": "LIBERIA",
-      "eslora_m": 293.18,
-      "calado_m": 11.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261912",
       "buque": "RICH RAINBOW",
       "muelle": "Por asignar",
@@ -380,6 +362,24 @@
     },
     {
       "estatus": "Por arribar",
+      "viaje": "261913",
+      "buque": "TEMA",
+      "muelle": "Por asignar",
+      "terminal": "CICE",
+      "naviera": "CH MARITIME",
+      "carga": "CARGA GENERAL",
+      "eta": "26/12/2026 10:00",
+      "etf": "30/12/2026 09:47",
+      "atraque": "",
+      "pais": "ANTIGUA Y BARBUDA",
+      "eslora_m": 116.23,
+      "calado_m": 6.0,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
       "viaje": "261902",
       "buque": "MARIBELLA",
       "muelle": "5 N",
@@ -392,6 +392,24 @@
       "pais": "MALTA",
       "eslora_m": 199.9,
       "calado_m": 12.0,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
+      "viaje": "261884",
+      "buque": "FRONTIER ACE",
+      "muelle": "Por asignar",
+      "terminal": "CPV",
+      "naviera": "MARITIMEX",
+      "carga": "AUTOMOVILES",
+      "eta": "26/12/2026 06:00",
+      "etf": "27/12/2026 14:00",
+      "atraque": "",
+      "pais": "JAPON",
+      "eslora_m": 189.45,
+      "calado_m": 8.0,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -1010,24 +1028,6 @@
     },
     {
       "estatus": "Atracado",
-      "viaje": "261886",
-      "buque": "LITTLE EMMA",
-      "muelle": "13 BAHIA NORTE",
-      "terminal": "ICAVE",
-      "naviera": "TRANSPAC",
-      "carga": "CONTENEDORES ESPECIALIZADA",
-      "eta": "16/12/2026 21:00",
-      "etf": "17/12/2026 09:00",
-      "atraque": "19/12/2026 5:13",
-      "pais": "",
-      "eslora_m": 171.9,
-      "calado_m": 8.0,
-      "toneladas": "350/350",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Atracado",
       "viaje": "250655",
       "buque": "SAAM HUASTECA",
       "muelle": "16 BAHIA NORTE",
@@ -1339,6 +1339,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-19 23:56",
+  "actualizado": "2026-12-20 00:29",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
