@@ -326,6 +326,24 @@
     },
     {
       "estatus": "Por arribar",
+      "viaje": "261856",
+      "buque": "SAGA BEIJA-FLOR",
+      "muelle": "Por asignar",
+      "terminal": "CICE",
+      "naviera": "TIERRAMARAIRE",
+      "carga": "CARGA GENERAL",
+      "eta": "22/12/2026 12:00",
+      "etf": "24/12/2026 18:00",
+      "atraque": "",
+      "pais": "HONG KONG",
+      "eslora_m": 199.2,
+      "calado_m": 6.3,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
       "viaje": "261884",
       "buque": "FRONTIER ACE",
       "muelle": "Por asignar",
@@ -356,24 +374,6 @@
       "pais": "PANAMA",
       "eslora_m": 293.87,
       "calado_m": 12.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
-      "viaje": "261856",
-      "buque": "SAGA BEIJA-FLOR",
-      "muelle": "Por asignar",
-      "terminal": "CICE",
-      "naviera": "TIERRAMARAIRE",
-      "carga": "CARGA GENERAL",
-      "eta": "22/12/2026 18:00",
-      "etf": "24/12/2026 18:00",
-      "atraque": "",
-      "pais": "HONG KONG",
-      "eslora_m": 199.2,
-      "calado_m": 8.0,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -956,24 +956,6 @@
     },
     {
       "estatus": "Atracado",
-      "viaje": "261821",
-      "buque": "CONTSHIP ART",
-      "muelle": "12 BAHIA NORTE",
-      "terminal": "CICE O+C",
-      "naviera": "TIERRAMARAIRE",
-      "carga": "CONTENEDORES CONVENCIONAL",
-      "eta": "19/12/2026 18:00",
-      "etf": "20/12/2026 10:00",
-      "atraque": "20/12/2026 6:43",
-      "pais": "",
-      "eslora_m": 147.9,
-      "calado_m": 6.2,
-      "toneladas": "250/250",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Atracado",
       "viaje": "261905",
       "buque": "MEXICO EXPRESS",
       "muelle": "13 BAHIA NORTE",
@@ -1285,6 +1267,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-20 21:15",
+  "actualizado": "2026-12-20 22:22",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
