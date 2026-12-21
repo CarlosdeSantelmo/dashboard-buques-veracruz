@@ -49,7 +49,7 @@
       "atraque": "",
       "pais": "LIBERIA",
       "eslora_m": 169.37,
-      "calado_m": 7.6,
+      "calado_m": 7.12,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -650,24 +650,6 @@
     },
     {
       "estatus": "Atracado",
-      "viaje": "261862",
-      "buque": "LAKE VICTORIA",
-      "muelle": "6 N",
-      "terminal": "SSA",
-      "naviera": "MERITUS",
-      "carga": "AUTOMOVILES",
-      "eta": "16/12/2026 17:00",
-      "etf": "19/12/2026 10:00",
-      "atraque": "19/12/2026 7:44",
-      "pais": "",
-      "eslora_m": 199.9,
-      "calado_m": 8.0,
-      "toneladas": "500/3549",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Atracado",
       "viaje": "261850",
       "buque": "STOLT FLAMENCO",
       "muelle": "7 E",
@@ -1136,24 +1118,6 @@
     },
     {
       "estatus": "Fondeado",
-      "viaje": "261881",
-      "buque": "MORNING CONDUCT",
-      "muelle": "Fondeadero",
-      "terminal": "Por asignar",
-      "naviera": "TRANSMARINE",
-      "carga": "AUTOMOVILES",
-      "eta": "19/12/2026 1:00",
-      "etf": "",
-      "atraque": "",
-      "pais": "",
-      "eslora_m": null,
-      "calado_m": null,
-      "toneladas": "",
-      "motivo_fondeo": "INSTRUCCIONES DEL NAVIERO",
-      "servicio": false
-    },
-    {
-      "estatus": "Fondeado",
       "viaje": "261868",
       "buque": "CAPE",
       "muelle": "Fondeadero",
@@ -1321,6 +1285,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-21 00:23",
+  "actualizado": "2026-12-21 01:52",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
