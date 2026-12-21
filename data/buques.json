@@ -981,7 +981,7 @@
       "naviera": "GLOBAL SHIPPING SERVICES",
       "carga": "GRANEL MINERAL",
       "eta": "13/12/2026 12:00",
-      "etf": "19/12/2026 10:00",
+      "etf": "22/12/2026 01:00",
       "atraque": "16/12/2026 12:35",
       "pais": "",
       "eslora_m": 179.9,
@@ -1006,6 +1006,24 @@
       "calado_m": 7.2,
       "toneladas": "5096/0",
       "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Fondeado",
+      "viaje": "261902",
+      "buque": "MARIBELLA",
+      "muelle": "Fondeadero",
+      "terminal": "Por asignar",
+      "naviera": "MERITUS",
+      "carga": "GRANEL AGRICOLA CONVENCIONAL",
+      "eta": "21/12/2026 8:15",
+      "etf": "",
+      "atraque": "",
+      "pais": "",
+      "eslora_m": null,
+      "calado_m": null,
+      "toneladas": "",
+      "motivo_fondeo": "INSTRUCCIONES DEL NAVIERO",
       "servicio": false
     },
     {
@@ -1195,6 +1213,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-21 07:49",
+  "actualizado": "2026-12-21 08:39",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
