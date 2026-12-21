@@ -639,7 +639,7 @@
       "naviera": "ISS MARINE",
       "carga": "",
       "eta": "04/12/2026 12:00",
-      "etf": "19/12/2026 17:00",
+      "etf": "27/12/2026 16:00",
       "atraque": "09/12/2026 10:09",
       "pais": "",
       "eslora_m": 76.81,
@@ -1213,6 +1213,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-21 16:00",
+  "actualizado": "2026-12-21 16:34",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
