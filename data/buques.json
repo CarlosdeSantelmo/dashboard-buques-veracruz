@@ -596,6 +596,24 @@
     },
     {
       "estatus": "Atracado",
+      "viaje": "261775",
+      "buque": "NAVIOS CELESTIA",
+      "muelle": "4 NP",
+      "terminal": "CICE",
+      "naviera": "NAVECOPA",
+      "carga": "GRANEL AGRICOLA CONVENCIONAL",
+      "eta": "07/12/2026 20:00",
+      "etf": "15/12/2026 15:00",
+      "atraque": "21/12/2026 15:08",
+      "pais": "",
+      "eslora_m": 189.99,
+      "calado_m": 10.52,
+      "toneladas": "44880/0",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Atracado",
       "viaje": "230593",
       "buque": "PROVINCIA DE AZ",
       "muelle": "4 NR",
@@ -861,24 +879,6 @@
       "eslora_m": 199.98,
       "calado_m": 12.0,
       "toneladas": "53700/0",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Atracado",
-      "viaje": "261905",
-      "buque": "MEXICO EXPRESS",
-      "muelle": "13 BAHIA NORTE",
-      "terminal": "ICAVE",
-      "naviera": "TRANSPAC",
-      "carga": "CONTENEDORES ESPECIALIZADA",
-      "eta": "20/12/2026 15:19",
-      "etf": "21/12/2026 15:19",
-      "atraque": "20/12/2026 15:19",
-      "pais": "",
-      "eslora_m": 270.9,
-      "calado_m": 13.0,
-      "toneladas": "900/900",
       "motivo_fondeo": "",
       "servicio": false
     },
@@ -1213,6 +1213,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-21 15:04",
+  "actualizado": "2026-12-21 16:00",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
