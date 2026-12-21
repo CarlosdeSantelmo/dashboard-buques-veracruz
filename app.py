@@ -234,6 +234,14 @@ def clave_muelle(nombre):
     return u
 
 
+def bahia_de(muelle):
+    """'Norte' si el buque está en Bahía Norte, 'Sur' si está en Bahía Sur, '' si no tiene muelle."""
+    claves = [clave_muelle(m) for m in separar_muelles(muelle)]
+    if not claves:
+        return ""
+    return "Norte" if any(re.fullmatch(r"N\d+", c) for c in claves) else "Sur"
+
+
 def tarjeta_muelles(atracados_todos):
     """Las posiciones oficiales del puerto: ocupadas en azul y libres en gris."""
     ocultar_servicio = st.session_state.get("ocultar_servicio", True)
@@ -418,13 +426,19 @@ def vista_tiempo_real(datos, ahora):
     # --- Tabla ---
     with st.container(border=True):
         st.markdown("#### Programación de buques")
-        f1, f2, f3 = st.columns([2, 1, 1])
+        f0, f1, f2, f3 = st.columns([1.1, 1.7, 1, 1])
+        bahia_sel = f0.segmented_control("Bahía", ["Ambas", "Sur", "Norte"], default="Ambas",
+                                         key="filtro_bahia") or "Ambas"
         texto_buscar = f1.text_input("Buscar", placeholder="Buque, línea, agencia o terminal")
         estatus_sel = f2.multiselect("Estatus", ["Atracado", "Por arribar", "Fondeado"],
                                      default=["Atracado", "Por arribar", "Fondeado"])
         cargas_sel = f3.multiselect("Tipo de carga", sorted(base["grupo"].unique()), placeholder="Todas")
 
         tabla = base[base["estatus"].isin(estatus_sel)]
+        if bahia_sel != "Ambas":
+            # Los buques sin muelle asignado (fondeados, por asignar) se muestran siempre.
+            bahias = tabla["muelle"].map(bahia_de)
+            tabla = tabla[(bahias == bahia_sel) | (bahias == "")]
         if cargas_sel:
             tabla = tabla[tabla["grupo"].isin(cargas_sel)]
         if texto_buscar:
@@ -463,7 +477,8 @@ def vista_tiempo_real(datos, ahora):
             width="stretch",
             height=min(620, 38 + 35 * max(len(vista), 1)),
         )
-        st.caption(f"{len(vista)} buques · ETA de fondeados = hora en que fondearon")
+        nota_bahia = (f" · Bahía {bahia_sel}, más los buques sin muelle asignado" if bahia_sel != "Ambas" else "")
+        st.caption(f"{len(vista)} buques{nota_bahia} · ETA de fondeados = hora en que fondearon")
         st.download_button(
             "Descargar en Excel (CSV)",
             vista.to_csv(index=False).encode("utf-8-sig"),
