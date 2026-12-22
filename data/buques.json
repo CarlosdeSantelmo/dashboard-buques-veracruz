@@ -1046,6 +1046,24 @@
     },
     {
       "estatus": "Fondeado",
+      "viaje": "261901",
+      "buque": "BBC ZARATE",
+      "muelle": "Fondeadero",
+      "terminal": "Por asignar",
+      "naviera": "CH MARITIME",
+      "carga": "CONTENEDORES CONVENCIONAL",
+      "eta": "21/12/2026 22:15",
+      "etf": "",
+      "atraque": "",
+      "pais": "",
+      "eslora_m": null,
+      "calado_m": null,
+      "toneladas": "",
+      "motivo_fondeo": "INSTRUCCIONES DEL NAVIERO",
+      "servicio": false
+    },
+    {
+      "estatus": "Fondeado",
       "viaje": "261868",
       "buque": "CAPE",
       "muelle": "Fondeadero",
@@ -1213,6 +1231,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-21 22:39",
+  "actualizado": "2026-12-21 23:37",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
