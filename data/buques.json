@@ -38,24 +38,6 @@
     },
     {
       "estatus": "Por arribar",
-      "viaje": "261856",
-      "buque": "SAGA BEIJA-FLOR",
-      "muelle": "6 S (COD)",
-      "terminal": "CICE",
-      "naviera": "TIERRAMARAIRE",
-      "carga": "CARGA GENERAL",
-      "eta": "22/12/2026 12:00",
-      "etf": "24/12/2026 18:00",
-      "atraque": "",
-      "pais": "HONG KONG",
-      "eslora_m": 199.2,
-      "calado_m": 6.3,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261766",
       "buque": "MICHIGAN HIGHWA",
       "muelle": "Por asignar",
@@ -992,24 +974,6 @@
     },
     {
       "estatus": "Atracado",
-      "viaje": "261865",
-      "buque": "DIMITRA",
-      "muelle": "17 BAHIA NORTE",
-      "terminal": "OPEVER",
-      "naviera": "GLOBAL SHIPPING SERVICES",
-      "carga": "GRANEL MINERAL",
-      "eta": "13/12/2026 12:00",
-      "etf": "22/12/2026 01:00",
-      "atraque": "16/12/2026 12:35",
-      "pais": "",
-      "eslora_m": 179.9,
-      "calado_m": 10.13,
-      "toneladas": "31000/0",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Atracado",
       "viaje": "261912",
       "buque": "RICH RAINBOW",
       "muelle": "10 BAHIA NORTE",
@@ -1231,6 +1195,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-22 06:09",
+  "actualizado": "2026-12-22 07:30",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
