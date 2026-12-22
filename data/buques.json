@@ -2,24 +2,6 @@
   "buques": [
     {
       "estatus": "Por arribar",
-      "viaje": "261901",
-      "buque": "BBC ZARATE",
-      "muelle": "7 S (COD)",
-      "terminal": "CICE",
-      "naviera": "CH MARITIME",
-      "carga": "CONTENEDORES CONVENCIONAL",
-      "eta": "21/12/2026 22:00",
-      "etf": "22/12/2026 13:00",
-      "atraque": "",
-      "pais": "ANTIGUA Y BARBUDA",
-      "eslora_m": 138.44,
-      "calado_m": 6.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261763",
       "buque": "CTM ISTMO",
       "muelle": "Por asignar",
@@ -467,24 +449,6 @@
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": true
-    },
-    {
-      "estatus": "Por arribar",
-      "viaje": "261903",
-      "buque": "TRINIDAD PEARL",
-      "muelle": "Por asignar",
-      "terminal": "SEPSA, OPEVER",
-      "naviera": "CEVERTAM, S.A. DE C.V.",
-      "carga": "GRANEL MINERAL",
-      "eta": "26/12/2026 08:00",
-      "etf": "01/01/2027 23:00",
-      "atraque": "",
-      "pais": "BAHAMAS",
-      "eslora_m": 182.99,
-      "calado_m": 8.6,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
     },
     {
       "estatus": "Atracado",
@@ -1249,6 +1213,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-21 21:38",
+  "actualizado": "2026-12-21 22:39",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
