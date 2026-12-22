@@ -614,6 +614,24 @@
     },
     {
       "estatus": "Atracado",
+      "viaje": "261871",
+      "buque": "HOEGH TRIGGER",
+      "muelle": "6 N",
+      "terminal": "SSA",
+      "naviera": "TIERRAMARAIRE",
+      "carga": "AUTOMOVILES",
+      "eta": "22/12/2026 05:00",
+      "etf": "23/12/2026 05:00",
+      "atraque": "21/12/2026 19:45",
+      "pais": "",
+      "eslora_m": 199.9,
+      "calado_m": 7.5,
+      "toneladas": "5000/0",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Atracado",
       "viaje": "261844",
       "buque": "TOSCA",
       "muelle": "7 E",
@@ -1231,6 +1249,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-21 20:40",
+  "actualizado": "2026-12-21 21:38",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
