@@ -945,7 +945,7 @@
       "naviera": "TWIN MARINE DE MEXICO",
       "carga": "GRANEL AGRICOLA ESPECIALIZADO",
       "eta": "09/12/2026 02:00",
-      "etf": "18/12/2026 18:00",
+      "etf": "28/12/2026 06:00",
       "atraque": "09/12/2026 18:18",
       "pais": "",
       "eslora_m": 176.5,
@@ -1005,6 +1005,24 @@
       "eslora_m": 280.54,
       "calado_m": 11.9,
       "toneladas": "500/500",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Atracado",
+      "viaje": "261868",
+      "buque": "CAPE",
+      "muelle": "9 NORTE",
+      "terminal": "CICE",
+      "naviera": "MARITIMEX",
+      "carga": "GRANEL AGRICOLA CONVENCIONAL",
+      "eta": "20/12/2026 18:00",
+      "etf": "25/12/2026 15:00",
+      "atraque": "22/12/2026 16:50",
+      "pais": "",
+      "eslora_m": 186.0,
+      "calado_m": 8.0,
+      "toneladas": "9500/0",
       "motivo_fondeo": "",
       "servicio": false
     },
@@ -1195,6 +1213,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-22 16:58",
+  "actualizado": "2026-12-22 17:25",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
