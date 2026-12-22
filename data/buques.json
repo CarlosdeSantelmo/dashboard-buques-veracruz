@@ -956,6 +956,24 @@
     },
     {
       "estatus": "Atracado",
+      "viaje": "261890",
+      "buque": "ADAMS",
+      "muelle": "14 BAHIA NORTE",
+      "terminal": "ICAVE",
+      "naviera": "MARITIMEX",
+      "carga": "CONTENEDORES ESPECIALIZADA",
+      "eta": "22/12/2026 06:00",
+      "etf": "23/12/2026 06:00",
+      "atraque": "22/12/2026 1:42",
+      "pais": "",
+      "eslora_m": 280.54,
+      "calado_m": 12.1,
+      "toneladas": "500/500",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Atracado",
       "viaje": "261743",
       "buque": "LMZ VEGA",
       "muelle": "9 SUR",
@@ -1213,6 +1231,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-22 01:54",
+  "actualizado": "2026-12-22 02:42",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
