@@ -578,24 +578,6 @@
     },
     {
       "estatus": "Atracado",
-      "viaje": "261844",
-      "buque": "TOSCA",
-      "muelle": "7 E",
-      "terminal": "CICE",
-      "naviera": "TRANSMARINE",
-      "carga": "AUTOMOVILES",
-      "eta": "18/12/2026 08:00",
-      "etf": "18/12/2026 14:00",
-      "atraque": "21/12/2026 10:24",
-      "pais": "",
-      "eslora_m": 199.99,
-      "calado_m": 9.4,
-      "toneladas": "500/500",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Atracado",
       "viaje": "261808",
       "buque": "ARAMIS",
       "muelle": "4 SP",
@@ -1010,24 +992,6 @@
     },
     {
       "estatus": "Fondeado",
-      "viaje": "261901",
-      "buque": "BBC ZARATE",
-      "muelle": "Fondeadero",
-      "terminal": "Por asignar",
-      "naviera": "CH MARITIME",
-      "carga": "CONTENEDORES CONVENCIONAL",
-      "eta": "21/12/2026 22:15",
-      "etf": "",
-      "atraque": "",
-      "pais": "",
-      "eslora_m": null,
-      "calado_m": null,
-      "toneladas": "",
-      "motivo_fondeo": "INSTRUCCIONES DEL NAVIERO",
-      "servicio": false
-    },
-    {
-      "estatus": "Fondeado",
       "viaje": "261868",
       "buque": "CAPE",
       "muelle": "Fondeadero",
@@ -1195,6 +1159,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-22 07:30",
+  "actualizado": "2026-12-22 08:21",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
