@@ -200,24 +200,6 @@
     },
     {
       "estatus": "Por arribar",
-      "viaje": "261893",
-      "buque": "AHSOKA",
-      "muelle": "Por asignar",
-      "terminal": "SIPPB",
-      "naviera": "MARITIMEX",
-      "carga": "GRANEL AGRICOLA CONVENCIONAL",
-      "eta": "26/12/2026 06:00",
-      "etf": "01/01/2027 06:00",
-      "atraque": "",
-      "pais": "LIBERIA",
-      "eslora_m": 176.5,
-      "calado_m": 8.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261931",
       "buque": "BERNARDA",
       "muelle": "Por asignar",
@@ -338,6 +320,24 @@
       "pais": "BAHAMAS",
       "eslora_m": 182.99,
       "calado_m": 8.6,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
+      "viaje": "261893",
+      "buque": "AHSOKA",
+      "muelle": "Por asignar",
+      "terminal": "SIPPB",
+      "naviera": "MARITIMEX",
+      "carga": "GRANEL AGRICOLA CONVENCIONAL",
+      "eta": "27/12/2026 06:00",
+      "etf": "02/01/2027 06:00",
+      "atraque": "",
+      "pais": "LIBERIA",
+      "eslora_m": 176.5,
+      "calado_m": 8.0,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -1064,24 +1064,6 @@
     },
     {
       "estatus": "Fondeado",
-      "viaje": "261902",
-      "buque": "MARIBELLA",
-      "muelle": "Fondeadero",
-      "terminal": "Por asignar",
-      "naviera": "MERITUS",
-      "carga": "GRANEL AGRICOLA CONVENCIONAL",
-      "eta": "21/12/2026 8:15",
-      "etf": "",
-      "atraque": "",
-      "pais": "",
-      "eslora_m": null,
-      "calado_m": null,
-      "toneladas": "",
-      "motivo_fondeo": "INSTRUCCIONES DEL NAVIERO",
-      "servicio": false
-    },
-    {
-      "estatus": "Fondeado",
       "viaje": "261877",
       "buque": "STELLAR ALAZANI",
       "muelle": "Fondeadero",
@@ -1213,6 +1195,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-23 15:04",
+  "actualizado": "2026-12-23 16:01",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
