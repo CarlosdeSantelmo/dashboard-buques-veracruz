@@ -74,6 +74,24 @@
     },
     {
       "estatus": "Por arribar",
+      "viaje": "261867",
+      "buque": "HOEGH YOKOHAMA",
+      "muelle": "Por asignar",
+      "terminal": "CICE, CPV, SSA",
+      "naviera": "TIERRAMARAIRE",
+      "carga": "AUTOMOVILES",
+      "eta": "22/12/2026 08:00",
+      "etf": "23/12/2026 08:00",
+      "atraque": "",
+      "pais": "NORUEGA",
+      "eslora_m": 179.9,
+      "calado_m": 8.3,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
       "viaje": "261766",
       "buque": "MICHIGAN HIGHWA",
       "muelle": "Por asignar",
@@ -194,24 +212,6 @@
       "pais": "LIBERIA",
       "eslora_m": 176.5,
       "calado_m": 8.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
-      "viaje": "261867",
-      "buque": "HOEGH YOKOHAMA",
-      "muelle": "Por asignar",
-      "terminal": "CICE, CPV, SSA",
-      "naviera": "TIERRAMARAIRE",
-      "carga": "AUTOMOVILES",
-      "eta": "22/12/2026 08:00",
-      "etf": "23/12/2026 08:00",
-      "atraque": "",
-      "pais": "NORUEGA",
-      "eslora_m": 179.9,
-      "calado_m": 7.1,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -1195,6 +1195,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-23 07:30",
+  "actualizado": "2026-12-23 08:23",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
