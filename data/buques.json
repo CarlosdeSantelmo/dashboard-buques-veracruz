@@ -668,24 +668,6 @@
     },
     {
       "estatus": "Atracado",
-      "viaje": "261901",
-      "buque": "BBC ZARATE",
-      "muelle": "7 S",
-      "terminal": "CICE",
-      "naviera": "CH MARITIME",
-      "carga": "CONTENEDORES CONVENCIONAL",
-      "eta": "21/12/2026 22:00",
-      "etf": "22/12/2026 13:00",
-      "atraque": "22/12/2026 8:35",
-      "pais": "",
-      "eslora_m": 138.44,
-      "calado_m": 4.4,
-      "toneladas": "46/0",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Atracado",
       "viaje": "261870",
       "buque": "QI XIAN LING",
       "muelle": "4 SP",
@@ -1213,6 +1195,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-22 17:58",
+  "actualizado": "2026-12-22 19:51",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
