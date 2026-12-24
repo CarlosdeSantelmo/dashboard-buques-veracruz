@@ -1079,49 +1079,61 @@
       "toneladas": "47840/0",
       "motivo_fondeo": "",
       "servicio": false
-    },
-    {
-      "estatus": "Fondeado",
-      "viaje": "261798",
-      "buque": "TALI",
-      "muelle": "Fondeadero",
-      "terminal": "Por asignar",
-      "naviera": "ULUA SHIPPING S.A. DE C.V.",
-      "carga": "GRANEL MINERAL",
-      "eta": "16/12/2026 10:35",
-      "etf": "",
-      "atraque": "",
-      "pais": "",
-      "eslora_m": null,
-      "calado_m": null,
-      "toneladas": "",
-      "motivo_fondeo": "INSTRUCCIONES DEL NAVIERO",
-      "servicio": false
     }
   ],
   "puerto": {
-    "estatus": "ABIERTO",
+    "estatus": "CERRADO",
     "bahias": [
       {
         "bahia": "BAHIA NORTE",
-        "evento": "APERTURA DEL PUERTO A LA NAVEGACION MAYOR",
-        "motivo": "N/A",
-        "fecha": "16/12/2026",
-        "hora": "05:00",
-        "abierto": true
+        "evento": "CIERRE DEL PUERTO A LA NAVEGACION MAYOR",
+        "motivo": "MAL TIEMPO",
+        "fecha": "23/12/2026",
+        "hora": "18:00",
+        "abierto": false
       },
       {
         "bahia": "BAHIA SUR",
-        "evento": "APERTURA DEL PUERTO A LA NAVEGACION MAYOR",
-        "motivo": "N/A",
-        "fecha": "16/12/2026",
-        "hora": "05:00",
-        "abierto": true
+        "evento": "CIERRE DEL PUERTO A LA NAVEGACION MAYOR",
+        "motivo": "MAL TIEMPO",
+        "fecha": "23/12/2026",
+        "hora": "18:00",
+        "abierto": false
       }
     ],
     "ultimos_eventos": [
       {
         "bahia": "BAHIA NORTE",
+        "evento": "CIERRE DEL PUERTO A LA NAVEGACION MAYOR",
+        "motivo": "MAL TIEMPO",
+        "fecha": "23/12/2026",
+        "hora": "18:00",
+        "abierto": false
+      },
+      {
+        "bahia": "BAHIA NORTE",
+        "evento": "CIERRE DEL PUERTO A LA NAVEGACION MENOR",
+        "motivo": "MAL TIEMPO",
+        "fecha": "23/12/2026",
+        "hora": "18:00"
+      },
+      {
+        "bahia": "BAHIA SUR",
+        "evento": "CIERRE DEL PUERTO A LA NAVEGACION MAYOR",
+        "motivo": "MAL TIEMPO",
+        "fecha": "23/12/2026",
+        "hora": "18:00",
+        "abierto": false
+      },
+      {
+        "bahia": "BAHIA SUR",
+        "evento": "CIERRE DEL PUERTO A LA NAVEGACION MENOR",
+        "motivo": "MAL TIEMPO",
+        "fecha": "23/12/2026",
+        "hora": "18:00"
+      },
+      {
+        "bahia": "BAHIA NORTE",
         "evento": "APERTURA DEL PUERTO A LA NAVEGACION MENOR",
         "motivo": "N/A",
         "fecha": "16/12/2026",
@@ -1132,8 +1144,7 @@
         "evento": "APERTURA DEL PUERTO A LA NAVEGACION MAYOR",
         "motivo": "N/A",
         "fecha": "16/12/2026",
-        "hora": "05:00",
-        "abierto": true
+        "hora": "05:00"
       },
       {
         "bahia": "BAHIA SUR",
@@ -1147,8 +1158,7 @@
         "evento": "APERTURA DEL PUERTO A LA NAVEGACION MAYOR",
         "motivo": "N/A",
         "fecha": "16/12/2026",
-        "hora": "05:00",
-        "abierto": true
+        "hora": "05:00"
       },
       {
         "bahia": "BAHIA NORTE",
@@ -1163,38 +1173,10 @@
         "motivo": "MAL TIEMPO",
         "fecha": "14/12/2026",
         "hora": "09:30"
-      },
-      {
-        "bahia": "BAHIA NORTE",
-        "evento": "CIERRE DEL PUERTO A LA NAVEGACION MENOR",
-        "motivo": "MAL TIEMPO",
-        "fecha": "14/12/2026",
-        "hora": "09:30"
-      },
-      {
-        "bahia": "BAHIA SUR",
-        "evento": "CIERRE DEL PUERTO A LA NAVEGACION MENOR",
-        "motivo": "MAL TIEMPO",
-        "fecha": "14/12/2026",
-        "hora": "09:30"
-      },
-      {
-        "bahia": "BAHIA NORTE",
-        "evento": "APERTURA DEL PUERTO A LA NAVEGACION MENOR",
-        "motivo": "N/A",
-        "fecha": "11/12/2026",
-        "hora": "09:00"
-      },
-      {
-        "bahia": "BAHIA SUR",
-        "evento": "APERTURA DEL PUERTO A LA NAVEGACION MENOR",
-        "motivo": "N/A",
-        "fecha": "11/12/2026",
-        "hora": "09:00"
       }
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-23 17:30",
+  "actualizado": "2026-12-23 18:02",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
