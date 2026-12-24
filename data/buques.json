@@ -218,6 +218,24 @@
     },
     {
       "estatus": "Por arribar",
+      "viaje": "261931",
+      "buque": "BERNARDA",
+      "muelle": "11 BAHIA NORTE / 12 BAHIA NORTE",
+      "terminal": "CICE O+C",
+      "naviera": "ROVESA",
+      "carga": "CONTENEDORES CONVENCIONAL",
+      "eta": "27/12/2026 07:00",
+      "etf": "29/12/2026 23:00",
+      "atraque": "",
+      "pais": "PANAMA",
+      "eslora_m": 86.4,
+      "calado_m": 4.5,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
       "viaje": "261884",
       "buque": "FRONTIER ACE",
       "muelle": "1 N / 6 N / 7 E",
@@ -284,24 +302,6 @@
       "pais": "MALTA",
       "eslora_m": 166.15,
       "calado_m": 8.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
-      "viaje": "261931",
-      "buque": "BERNARDA",
-      "muelle": "Por asignar",
-      "terminal": "CICE O+C",
-      "naviera": "ROVESA",
-      "carga": "CONTENEDORES CONVENCIONAL",
-      "eta": "27/12/2026 07:00",
-      "etf": "29/12/2026 23:00",
-      "atraque": "",
-      "pais": "PANAMA",
-      "eslora_m": 86.4,
-      "calado_m": 4.5,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -1231,6 +1231,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-24 13:16",
+  "actualizado": "2026-12-24 14:01",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
