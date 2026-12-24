@@ -218,24 +218,6 @@
     },
     {
       "estatus": "Por arribar",
-      "viaje": "261932",
-      "buque": "SCOT DRESDEN",
-      "muelle": "Por asignar",
-      "terminal": "VOPK",
-      "naviera": "NAOS MARITIMA",
-      "carga": "LIQUIDOS",
-      "eta": "25/12/2026 22:00",
-      "etf": "26/12/2026 06:00",
-      "atraque": "",
-      "pais": "ISLAS MARSHALL",
-      "eslora_m": 116.9,
-      "calado_m": 8.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261937",
       "buque": "GENCO AUVERGNE",
       "muelle": "Por asignar",
@@ -463,6 +445,24 @@
       "atraque": "",
       "pais": "MALTA",
       "eslora_m": 166.15,
+      "calado_m": 8.0,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
+      "viaje": "261932",
+      "buque": "SCOT DRESDEN",
+      "muelle": "Por asignar",
+      "terminal": "VOPK",
+      "naviera": "NAOS MARITIMA",
+      "carga": "LIQUIDOS",
+      "eta": "25/12/2026 22:00",
+      "etf": "26/12/2026 06:00",
+      "atraque": "",
+      "pais": "ISLAS MARSHALL",
+      "eslora_m": 116.9,
       "calado_m": 8.0,
       "toneladas": "",
       "motivo_fondeo": "",
@@ -1213,6 +1213,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-24 08:37",
+  "actualizado": "2026-12-24 09:36",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
