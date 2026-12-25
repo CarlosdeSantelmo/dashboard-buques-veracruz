@@ -362,24 +362,6 @@
     },
     {
       "estatus": "Por arribar",
-      "viaje": "261944",
-      "buque": "RELIABILITY",
-      "muelle": "Por asignar",
-      "terminal": "PEMX",
-      "naviera": "MERITUS HOLDINGS",
-      "carga": "COMBUSTIBLE (FLUIDO)",
-      "eta": "25/12/2026 09:00",
-      "etf": "30/12/2026 09:00",
-      "atraque": "",
-      "pais": "LIBERIA",
-      "eslora_m": 183.0,
-      "calado_m": 8.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261885",
       "buque": "BBC KHERSON",
       "muelle": "1 S / 4 SR",
@@ -1231,6 +1213,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-25 16:04",
+  "actualizado": "2026-12-25 16:57",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
