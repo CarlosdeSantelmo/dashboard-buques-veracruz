@@ -128,6 +128,24 @@
     },
     {
       "estatus": "Por arribar",
+      "viaje": "261916",
+      "buque": "FAITH",
+      "muelle": "Por asignar",
+      "terminal": "SIPPB",
+      "naviera": "TWIN MARINE DE MEXICO",
+      "carga": "GRANEL AGRICOLA CONVENCIONAL",
+      "eta": "31/12/2026 01:00",
+      "etf": "05/01/2027 23:00",
+      "atraque": "",
+      "pais": "LIBERIA",
+      "eslora_m": 176.2,
+      "calado_m": 7.45,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
       "viaje": "261939",
       "buque": "PORT PIRIE",
       "muelle": "9 NORTE (COD)",
@@ -319,6 +337,24 @@
       "atraque": "",
       "pais": "LIBERIA",
       "eslora_m": 304.17,
+      "calado_m": 12.0,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
+      "viaje": "261873",
+      "buque": "MSC UNIFIC VI",
+      "muelle": "Por asignar",
+      "terminal": "ICAVE",
+      "naviera": "MSC",
+      "carga": "CONTENEDORES ESPECIALIZADA",
+      "eta": "31/12/2026 16:00",
+      "etf": "01/01/2027 04:00",
+      "atraque": "",
+      "pais": "LIBERIA",
+      "eslora_m": 285.0,
       "calado_m": 12.0,
       "toneladas": "",
       "motivo_fondeo": "",
@@ -1213,6 +1249,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-24 23:41",
+  "actualizado": "2026-12-25 00:45",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
