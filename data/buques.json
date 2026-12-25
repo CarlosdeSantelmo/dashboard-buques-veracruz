@@ -434,24 +434,6 @@
     },
     {
       "estatus": "Por arribar",
-      "viaje": "261932",
-      "buque": "SCOT DRESDEN",
-      "muelle": "CEM",
-      "terminal": "VOPK",
-      "naviera": "NAOS MARITIMA",
-      "carga": "LIQUIDOS",
-      "eta": "25/12/2026 22:00",
-      "etf": "26/12/2026 06:00",
-      "atraque": "",
-      "pais": "ISLAS MARSHALL",
-      "eslora_m": 116.9,
-      "calado_m": 7.1,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261903",
       "buque": "TRINIDAD PEARL",
       "muelle": "6 S",
@@ -1213,6 +1195,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-25 17:30",
+  "actualizado": "2026-12-25 17:57",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
