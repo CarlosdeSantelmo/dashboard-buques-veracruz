@@ -1136,33 +1136,62 @@
     }
   ],
   "puerto": {
-    "estatus": "CERRADO",
+    "estatus": "ABIERTO",
     "bahias": [
       {
         "bahia": "BAHIA NORTE",
-        "evento": "CIERRE DEL PUERTO A LA NAVEGACION MAYOR",
-        "motivo": "MAL TIEMPO",
-        "fecha": "23/12/2026",
-        "hora": "18:00",
-        "abierto": false
+        "evento": "APERTURA DEL PUERTO A LA NAVEGACION MAYOR",
+        "motivo": "N/A",
+        "fecha": "25/12/2026",
+        "hora": "16:00",
+        "abierto": true
       },
       {
         "bahia": "BAHIA SUR",
-        "evento": "CIERRE DEL PUERTO A LA NAVEGACION MAYOR",
-        "motivo": "MAL TIEMPO",
-        "fecha": "23/12/2026",
-        "hora": "18:00",
-        "abierto": false
+        "evento": "APERTURA DEL PUERTO A LA NAVEGACION MAYOR",
+        "motivo": "N/A",
+        "fecha": "25/12/2026",
+        "hora": "16:00",
+        "abierto": true
       }
     ],
     "ultimos_eventos": [
       {
         "bahia": "BAHIA NORTE",
+        "evento": "APERTURA DEL PUERTO A LA NAVEGACION MENOR",
+        "motivo": "N/A",
+        "fecha": "25/12/2026",
+        "hora": "16:00"
+      },
+      {
+        "bahia": "BAHIA NORTE",
+        "evento": "APERTURA DEL PUERTO A LA NAVEGACION MAYOR",
+        "motivo": "N/A",
+        "fecha": "25/12/2026",
+        "hora": "16:00",
+        "abierto": true
+      },
+      {
+        "bahia": "BAHIA SUR",
+        "evento": "APERTURA DEL PUERTO A LA NAVEGACION MENOR",
+        "motivo": "N/A",
+        "fecha": "25/12/2026",
+        "hora": "16:00"
+      },
+      {
+        "bahia": "BAHIA SUR",
+        "evento": "APERTURA DEL PUERTO A LA NAVEGACION MAYOR",
+        "motivo": "N/A",
+        "fecha": "25/12/2026",
+        "hora": "16:00",
+        "abierto": true
+      },
+      {
+        "bahia": "BAHIA NORTE",
         "evento": "CIERRE DEL PUERTO A LA NAVEGACION MAYOR",
         "motivo": "MAL TIEMPO",
         "fecha": "23/12/2026",
-        "hora": "18:00",
-        "abierto": false
+        "hora": "18:00"
       },
       {
         "bahia": "BAHIA NORTE",
@@ -1176,8 +1205,7 @@
         "evento": "CIERRE DEL PUERTO A LA NAVEGACION MAYOR",
         "motivo": "MAL TIEMPO",
         "fecha": "23/12/2026",
-        "hora": "18:00",
-        "abierto": false
+        "hora": "18:00"
       },
       {
         "bahia": "BAHIA SUR",
@@ -1199,38 +1227,10 @@
         "motivo": "N/A",
         "fecha": "16/12/2026",
         "hora": "05:00"
-      },
-      {
-        "bahia": "BAHIA SUR",
-        "evento": "APERTURA DEL PUERTO A LA NAVEGACION MENOR",
-        "motivo": "N/A",
-        "fecha": "16/12/2026",
-        "hora": "05:00"
-      },
-      {
-        "bahia": "BAHIA SUR",
-        "evento": "APERTURA DEL PUERTO A LA NAVEGACION MAYOR",
-        "motivo": "N/A",
-        "fecha": "16/12/2026",
-        "hora": "05:00"
-      },
-      {
-        "bahia": "BAHIA NORTE",
-        "evento": "CIERRE DEL PUERTO A LA NAVEGACION MAYOR",
-        "motivo": "MAL TIEMPO",
-        "fecha": "14/12/2026",
-        "hora": "09:30"
-      },
-      {
-        "bahia": "BAHIA SUR",
-        "evento": "CIERRE DEL PUERTO A LA NAVEGACION MAYOR",
-        "motivo": "MAL TIEMPO",
-        "fecha": "14/12/2026",
-        "hora": "09:30"
       }
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-25 15:00",
+  "actualizado": "2026-12-25 15:31",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
