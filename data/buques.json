@@ -2,24 +2,6 @@
   "buques": [
     {
       "estatus": "Por arribar",
-      "viaje": "261889",
-      "buque": "MAERSK CHACHAI",
-      "muelle": "13 BAHIA NORTE / 14 BAHIA NORTE",
-      "terminal": "ICAVE",
-      "naviera": "MARITIMEX",
-      "carga": "CONTENEDORES ESPECIALIZADA",
-      "eta": "25/12/2026 06:00",
-      "etf": "26/12/2026 06:00",
-      "atraque": "",
-      "pais": "HONG KONG",
-      "eslora_m": 249.12,
-      "calado_m": 8.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261879",
       "buque": "MSC JAVELIN IX",
       "muelle": "13 BAHIA NORTE / 14 BAHIA NORTE",
@@ -1249,6 +1231,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-25 04:33",
+  "actualizado": "2026-12-25 05:29",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
