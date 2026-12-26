@@ -1082,6 +1082,24 @@
     },
     {
       "estatus": "Atracado",
+      "viaje": "261919",
+      "buque": "IZMIT EXPRESS",
+      "muelle": "13 BAHIA NORTE",
+      "terminal": "ICAVE",
+      "naviera": "TRANSPAC",
+      "carga": "CONTENEDORES ESPECIALIZADA",
+      "eta": "23/12/2026 21:00",
+      "etf": "24/12/2026 09:00",
+      "atraque": "25/12/2026 19:51",
+      "pais": "",
+      "eslora_m": 185.99,
+      "calado_m": 9.5,
+      "toneladas": "350/350",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Atracado",
       "viaje": "261918",
       "buque": "COSTA RICA EXPR",
       "muelle": "14 BAHIA NORTE",
@@ -1231,6 +1249,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-25 19:32",
+  "actualizado": "2026-12-25 20:33",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
