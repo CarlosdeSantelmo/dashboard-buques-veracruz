@@ -884,24 +884,6 @@
     },
     {
       "estatus": "Atracado",
-      "viaje": "261813",
-      "buque": "CLEAN ENERGY",
-      "muelle": "DIQUE N? 2 NORTE",
-      "terminal": "TNG",
-      "naviera": "ISS MARINE",
-      "carga": "",
-      "eta": "04/12/2026 12:00",
-      "etf": "27/12/2026 16:00",
-      "atraque": "09/12/2026 10:09",
-      "pais": "",
-      "eslora_m": 76.81,
-      "calado_m": 3.2,
-      "toneladas": "0/0",
-      "motivo_fondeo": "",
-      "servicio": true
-    },
-    {
-      "estatus": "Atracado",
       "viaje": "241573",
       "buque": "CREST BAZAN 1",
       "muelle": "REP. NAV. PTE. NORTE",
@@ -1357,6 +1339,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-26 13:11",
+  "actualizado": "2026-12-26 13:55",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
