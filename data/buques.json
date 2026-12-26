@@ -1136,24 +1136,6 @@
     },
     {
       "estatus": "Atracado",
-      "viaje": "261918",
-      "buque": "COSTA RICA EXPR",
-      "muelle": "14 BAHIA NORTE",
-      "terminal": "ICAVE",
-      "naviera": "TRANSPAC",
-      "carga": "CONTENEDORES ESPECIALIZADA",
-      "eta": "23/12/2026 15:00",
-      "etf": "24/12/2026 15:00",
-      "atraque": "25/12/2026 18:52",
-      "pais": "",
-      "eslora_m": 270.07,
-      "calado_m": 10.8,
-      "toneladas": "900/900",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Atracado",
       "viaje": "261868",
       "buque": "CAPE",
       "muelle": "9 NORTE",
@@ -1321,6 +1303,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-26 14:57",
+  "actualizado": "2026-12-26 15:24",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
