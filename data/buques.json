@@ -1169,24 +1169,6 @@
       "toneladas": "47840/0",
       "motivo_fondeo": "",
       "servicio": false
-    },
-    {
-      "estatus": "Fondeado",
-      "viaje": "261798",
-      "buque": "TALI",
-      "muelle": "Fondeadero",
-      "terminal": "Por asignar",
-      "naviera": "ULUA SHIPPING S.A. DE C.V.",
-      "carga": "GRANEL MINERAL",
-      "eta": "26/12/2026 10:10",
-      "etf": "",
-      "atraque": "",
-      "pais": "",
-      "eslora_m": null,
-      "calado_m": null,
-      "toneladas": "",
-      "motivo_fondeo": "INSTRUCCIONES DEL NAVIERO",
-      "servicio": false
     }
   ],
   "puerto": {
@@ -1285,6 +1267,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-27 04:02",
+  "actualizado": "2026-12-27 04:56",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
