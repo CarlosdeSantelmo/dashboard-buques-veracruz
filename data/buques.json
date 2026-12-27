@@ -20,6 +20,24 @@
     },
     {
       "estatus": "Por arribar",
+      "viaje": "261904",
+      "buque": "BRAVERY ACE",
+      "muelle": "Por asignar",
+      "terminal": "CPV",
+      "naviera": "MARITIMEX",
+      "carga": "AUTOMOVILES",
+      "eta": "02/01/2027 06:00",
+      "etf": "03/01/2027 14:00",
+      "atraque": "",
+      "pais": "PANAMA",
+      "eslora_m": 189.45,
+      "calado_m": 8.0,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
       "viaje": "261837",
       "buque": "MONTANA",
       "muelle": "Por asignar",
@@ -176,6 +194,24 @@
       "pais": "ANTIGUA Y BARBUDA",
       "eslora_m": 116.23,
       "calado_m": 6.0,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
+      "viaje": "261876",
+      "buque": "MSC MAGNUM VII",
+      "muelle": "Por asignar",
+      "terminal": "ICAVE",
+      "naviera": "MSC",
+      "carga": "CONTENEDORES ESPECIALIZADA",
+      "eta": "02/01/2027 07:00",
+      "etf": "02/01/2027 19:00",
+      "atraque": "",
+      "pais": "LIBERIA",
+      "eslora_m": 299.99,
+      "calado_m": 12.0,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -1189,24 +1225,6 @@
       "servicio": false
     },
     {
-      "estatus": "Atracado",
-      "viaje": "261925",
-      "buque": "LARGO CALIFORNI",
-      "muelle": "10 BAHIA NORTE",
-      "terminal": "ESJ RENOVABLE III",
-      "naviera": "ERNESTO VARGAS OROZCO",
-      "carga": "COMBUSTIBLE (FLUIDO)",
-      "eta": "25/12/2026 23:00",
-      "etf": "26/12/2026 23:00",
-      "atraque": "26/12/2026 1:08",
-      "pais": "",
-      "eslora_m": 183.06,
-      "calado_m": 12.5,
-      "toneladas": "30000/0",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
       "estatus": "Fondeado",
       "viaje": "261798",
       "buque": "TALI",
@@ -1321,6 +1339,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-26 23:31",
+  "actualizado": "2026-12-27 00:30",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
