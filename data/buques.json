@@ -236,24 +236,6 @@
     },
     {
       "estatus": "Por arribar",
-      "viaje": "261884",
-      "buque": "FRONTIER ACE",
-      "muelle": "1 N / 6 N / 7 E",
-      "terminal": "CPV",
-      "naviera": "MARITIMEX",
-      "carga": "AUTOMOVILES",
-      "eta": "27/12/2026 11:00",
-      "etf": "30/12/2026 11:00",
-      "atraque": "",
-      "pais": "JAPON",
-      "eslora_m": 189.45,
-      "calado_m": 8.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261768",
       "buque": "DONINGTON",
       "muelle": "Por asignar",
@@ -1231,6 +1213,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-27 08:57",
+  "actualizado": "2026-12-27 09:24",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
