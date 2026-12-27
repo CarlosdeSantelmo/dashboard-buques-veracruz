@@ -362,24 +362,6 @@
     },
     {
       "estatus": "Por arribar",
-      "viaje": "261903",
-      "buque": "TRINIDAD PEARL",
-      "muelle": "6 S",
-      "terminal": "SEPSA",
-      "naviera": "CEVERTAM, S.A. DE C.V.",
-      "carga": "GRANEL MINERAL",
-      "eta": "27/12/2026 10:00",
-      "etf": "01/01/2027 23:00",
-      "atraque": "",
-      "pais": "BAHAMAS",
-      "eslora_m": 182.99,
-      "calado_m": 8.6,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261788",
       "buque": "MSC PASSION III",
       "muelle": "11 BAHIA NORTE / 12 BAHIA NORTE",
@@ -539,24 +521,6 @@
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": true
-    },
-    {
-      "estatus": "Por arribar",
-      "viaje": "261903",
-      "buque": "TRINIDAD PEARL",
-      "muelle": "6 S",
-      "terminal": "SEPSA",
-      "naviera": "CEVERTAM, S.A. DE C.V.",
-      "carga": "GRANEL MINERAL",
-      "eta": "27/12/2026 10:00",
-      "etf": "01/01/2027 23:00",
-      "atraque": "",
-      "pais": "BAHAMAS",
-      "eslora_m": 182.99,
-      "calado_m": 8.6,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
     },
     {
       "estatus": "Atracado",
@@ -1195,6 +1159,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-27 17:24",
+  "actualizado": "2026-12-27 17:55",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
