@@ -380,24 +380,6 @@
     },
     {
       "estatus": "Por arribar",
-      "viaje": "261928",
-      "buque": "COLOMBIA EXPRES",
-      "muelle": "13 BAHIA NORTE / 14 BAHIA NORTE",
-      "terminal": "ICAVE",
-      "naviera": "TRANSPAC",
-      "carga": "CONTENEDORES ESPECIALIZADA",
-      "eta": "27/12/2026 14:00",
-      "etf": "28/12/2026 14:00",
-      "atraque": "",
-      "pais": "ISLAS MARSHALL",
-      "eslora_m": 270.07,
-      "calado_m": 13.9,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261788",
       "buque": "MSC PASSION III",
       "muelle": "11 BAHIA NORTE / 12 BAHIA NORTE",
@@ -1213,6 +1195,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-27 11:55",
+  "actualizado": "2026-12-27 12:23",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
