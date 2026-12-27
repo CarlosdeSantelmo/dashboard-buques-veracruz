@@ -398,24 +398,6 @@
     },
     {
       "estatus": "Por arribar",
-      "viaje": "261853",
-      "buque": "MSC NIOVI VIII",
-      "muelle": "13 BAHIA NORTE / 14 BAHIA NORTE",
-      "terminal": "ICAVE",
-      "naviera": "MSC",
-      "carga": "CONTENEDORES ESPECIALIZADA",
-      "eta": "27/12/2026 08:00",
-      "etf": "27/12/2026 20:00",
-      "atraque": "",
-      "pais": "LIBERIA",
-      "eslora_m": 300.07,
-      "calado_m": 12.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261915",
       "buque": "EFFY N",
       "muelle": "17 BAHIA NORTE",
@@ -974,24 +956,6 @@
     },
     {
       "estatus": "Atracado",
-      "viaje": "261874",
-      "buque": "STI MYSTERY",
-      "muelle": "PEMEX OTE",
-      "terminal": "PEMX",
-      "naviera": "MARITIMEX",
-      "carga": "COMBUSTIBLE (FLUIDO)",
-      "eta": "18/12/2026 15:00",
-      "etf": "31/12/2026 10:00",
-      "atraque": "26/12/2026 11:06",
-      "pais": "",
-      "eslora_m": 183.07,
-      "calado_m": 8.0,
-      "toneladas": "35000/0",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Atracado",
       "viaje": "160975",
       "buque": "JESUS",
       "muelle": "2 ESTE",
@@ -1079,24 +1043,6 @@
       "toneladas": "0/0",
       "motivo_fondeo": "",
       "servicio": true
-    },
-    {
-      "estatus": "Atracado",
-      "viaje": "261943",
-      "buque": "MONT BLANC I",
-      "muelle": "PEMEX PTE",
-      "terminal": "PEMX",
-      "naviera": "MERITUS",
-      "carga": "COMBUSTIBLE (FLUIDO)",
-      "eta": "25/12/2026 00:00",
-      "etf": "30/12/2026 09:00",
-      "atraque": "26/12/2026 12:34",
-      "pais": "",
-      "eslora_m": 181.54,
-      "calado_m": 9.1,
-      "toneladas": "9000/0",
-      "motivo_fondeo": "",
-      "servicio": false
     },
     {
       "estatus": "Atracado",
@@ -1339,6 +1285,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-27 02:30",
+  "actualizado": "2026-12-27 03:25",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
