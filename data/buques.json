@@ -326,6 +326,24 @@
     },
     {
       "estatus": "Por arribar",
+      "viaje": "261945",
+      "buque": "MM I",
+      "muelle": "Por asignar",
+      "terminal": "CICE O+C",
+      "naviera": "ROVESA",
+      "carga": "CONTENEDORES CONVENCIONAL",
+      "eta": "31/12/2026 06:00",
+      "etf": "01/01/2027 12:00",
+      "atraque": "",
+      "pais": "PANAMA",
+      "eslora_m": 118.55,
+      "calado_m": 3.6,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
       "viaje": "261854",
       "buque": "MSC CANBERRA II",
       "muelle": "Por asignar",
@@ -1007,6 +1025,24 @@
       "toneladas": "",
       "motivo_fondeo": "INSTRUCCIONES DEL NAVIERO",
       "servicio": false
+    },
+    {
+      "estatus": "Fondeado",
+      "viaje": "261877",
+      "buque": "STELLAR ALAZANI",
+      "muelle": "Fondeadero",
+      "terminal": "Por asignar",
+      "naviera": "TWIN MARINE DE MEXICO",
+      "carga": "GRANEL AGRICOLA ESPECIALIZADO",
+      "eta": "28/12/2026 10:15",
+      "etf": "",
+      "atraque": "",
+      "pais": "",
+      "eslora_m": null,
+      "calado_m": null,
+      "toneladas": "",
+      "motivo_fondeo": "INSTRUCCIONES DEL NAVIERO",
+      "servicio": false
     }
   ],
   "puerto": {
@@ -1105,6 +1141,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-28 09:37",
+  "actualizado": "2026-12-28 10:37",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
