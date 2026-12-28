@@ -254,24 +254,6 @@
     },
     {
       "estatus": "Por arribar",
-      "viaje": "261936",
-      "buque": "SANDERLING ACE",
-      "muelle": "Por asignar",
-      "terminal": "SSA",
-      "naviera": "MERITUS",
-      "carga": "AUTOMOVILES",
-      "eta": "28/12/2026 17:00",
-      "etf": "30/12/2026 17:00",
-      "atraque": "",
-      "pais": "ISLAS MARSHALL",
-      "eslora_m": 199.95,
-      "calado_m": 8.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261855",
       "buque": "MSC NOA",
       "muelle": "Por asignar",
@@ -356,24 +338,6 @@
       "pais": "LIBERIA",
       "eslora_m": 225.12,
       "calado_m": 10.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
-      "viaje": "261929",
-      "buque": "CMA CGM PUCCINI",
-      "muelle": "13 BAHIA NORTE / 14 BAHIA NORTE",
-      "terminal": "ICAVE",
-      "naviera": "TRANSPAC",
-      "carga": "CONTENEDORES ESPECIALIZADA",
-      "eta": "28/12/2026 06:00",
-      "etf": "29/12/2026 06:00",
-      "atraque": "",
-      "pais": "MALTA",
-      "eslora_m": 277.3,
-      "calado_m": 12.0,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -1064,18 +1028,18 @@
     }
   ],
   "puerto": {
-    "estatus": "CERRADO",
+    "estatus": "PARCIAL",
     "bahias": [
       {
-        "bahia": "BAHIA NORTE",
-        "evento": "CIERRE DEL PUERTO A LA NAVEGACION MAYOR",
-        "motivo": "MAL TIEMPO",
-        "fecha": "27/12/2026",
+        "bahia": "BAHIA SUR",
+        "evento": "APERTURA DEL PUERTO A LA NAVEGACION MAYOR",
+        "motivo": "N/A",
+        "fecha": "28/12/2026",
         "hora": "04:00",
-        "abierto": false
+        "abierto": true
       },
       {
-        "bahia": "BAHIA SUR",
+        "bahia": "BAHIA NORTE",
         "evento": "CIERRE DEL PUERTO A LA NAVEGACION MAYOR",
         "motivo": "MAL TIEMPO",
         "fecha": "27/12/2026",
@@ -1085,6 +1049,21 @@
     ],
     "ultimos_eventos": [
       {
+        "bahia": "BAHIA SUR",
+        "evento": "APERTURA DEL PUERTO A LA NAVEGACION MENOR",
+        "motivo": "N/A",
+        "fecha": "28/12/2026",
+        "hora": "04:00"
+      },
+      {
+        "bahia": "BAHIA SUR",
+        "evento": "APERTURA DEL PUERTO A LA NAVEGACION MAYOR",
+        "motivo": "N/A",
+        "fecha": "28/12/2026",
+        "hora": "04:00",
+        "abierto": true
+      },
+      {
         "bahia": "BAHIA NORTE",
         "evento": "CIERRE DEL PUERTO A LA NAVEGACION MAYOR",
         "motivo": "MAL TIEMPO",
@@ -1104,8 +1083,7 @@
         "evento": "CIERRE DEL PUERTO A LA NAVEGACION MAYOR",
         "motivo": "MAL TIEMPO",
         "fecha": "27/12/2026",
-        "hora": "04:00",
-        "abierto": false
+        "hora": "04:00"
       },
       {
         "bahia": "BAHIA SUR",
@@ -1141,24 +1119,10 @@
         "motivo": "N/A",
         "fecha": "25/12/2026",
         "hora": "16:00"
-      },
-      {
-        "bahia": "BAHIA NORTE",
-        "evento": "CIERRE DEL PUERTO A LA NAVEGACION MAYOR",
-        "motivo": "MAL TIEMPO",
-        "fecha": "23/12/2026",
-        "hora": "18:00"
-      },
-      {
-        "bahia": "BAHIA NORTE",
-        "evento": "CIERRE DEL PUERTO A LA NAVEGACION MENOR",
-        "motivo": "MAL TIEMPO",
-        "fecha": "23/12/2026",
-        "hora": "18:00"
       }
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-28 03:31",
+  "actualizado": "2026-12-28 04:41",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
