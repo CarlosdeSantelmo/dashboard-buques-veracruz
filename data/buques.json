@@ -1208,6 +1208,24 @@
     },
     {
       "estatus": "Fondeado",
+      "viaje": "261913",
+      "buque": "TEMA",
+      "muelle": "Fondeadero",
+      "terminal": "Por asignar",
+      "naviera": "CH MARITIME",
+      "carga": "CARGA GENERAL",
+      "eta": "28/12/2026 16:12",
+      "etf": "",
+      "atraque": "",
+      "pais": "",
+      "eslora_m": null,
+      "calado_m": null,
+      "toneladas": "",
+      "motivo_fondeo": "INSTRUCCIONES DEL NAVIERO",
+      "servicio": false
+    },
+    {
+      "estatus": "Fondeado",
       "viaje": "261798",
       "buque": "TALI",
       "muelle": "Fondeadero",
@@ -1321,6 +1339,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-28 16:04",
+  "actualizado": "2026-12-28 16:34",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
