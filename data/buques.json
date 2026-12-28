@@ -380,6 +380,24 @@
     },
     {
       "estatus": "Por arribar",
+      "viaje": "261854",
+      "buque": "MSC CANBERRA II",
+      "muelle": "Por asignar",
+      "terminal": "CICE O+C",
+      "naviera": "MSC",
+      "carga": "CONTENEDORES CONVENCIONAL",
+      "eta": "03/01/2027 07:00",
+      "etf": "03/01/2027 19:00",
+      "atraque": "",
+      "pais": "PANAMA",
+      "eslora_m": 202.8,
+      "calado_m": 10.0,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
       "viaje": "261888",
       "buque": "GSL MARIA",
       "muelle": "Por asignar",
@@ -1141,6 +1159,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-27 23:48",
+  "actualizado": "2026-12-28 00:51",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
