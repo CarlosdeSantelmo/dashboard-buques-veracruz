@@ -1064,24 +1064,6 @@
     },
     {
       "estatus": "Atracado",
-      "viaje": "261853",
-      "buque": "MSC NIOVI VIII",
-      "muelle": "13 BAHIA NORTE",
-      "terminal": "ICAVE",
-      "naviera": "MSC",
-      "carga": "CONTENEDORES ESPECIALIZADA",
-      "eta": "27/12/2026 08:00",
-      "etf": "27/12/2026 20:00",
-      "atraque": "28/12/2026 14:15",
-      "pais": "",
-      "eslora_m": 300.07,
-      "calado_m": 10.5,
-      "toneladas": "1000/1000",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Atracado",
       "viaje": "250655",
       "buque": "SAAM HUASTECA",
       "muelle": "16 BAHIA NORTE",
@@ -1429,6 +1411,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-29 07:49",
+  "actualizado": "2026-12-29 08:37",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
