@@ -765,7 +765,7 @@
       "naviera": "NAVECOPA",
       "carga": "GRANEL AGRICOLA CONVENCIONAL",
       "eta": "07/12/2026 20:00",
-      "etf": "02/01/2027 22:00",
+      "etf": "04/01/2027 23:00",
       "atraque": "21/12/2026 15:08",
       "pais": "",
       "eslora_m": 189.99,
@@ -1393,6 +1393,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-28 18:05",
+  "actualizado": "2026-12-28 20:18",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
