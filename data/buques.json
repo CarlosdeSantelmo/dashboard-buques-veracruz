@@ -20,6 +20,24 @@
     },
     {
       "estatus": "Por arribar",
+      "viaje": "261930",
+      "buque": "HOEGH TRANSPORT",
+      "muelle": "Por asignar",
+      "terminal": "CICE, CPV, SSA, WST",
+      "naviera": "TIERRAMARAIRE",
+      "carga": "AUTOMOVILES",
+      "eta": "04/01/2027 06:00",
+      "etf": "05/01/2027 23:00",
+      "atraque": "",
+      "pais": "NORUEGA",
+      "eslora_m": 199.98,
+      "calado_m": 8.5,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
       "viaje": "261893",
       "buque": "AHSOKA",
       "muelle": "Por asignar",
@@ -74,6 +92,24 @@
     },
     {
       "estatus": "Por arribar",
+      "viaje": "261897",
+      "buque": "MARTI CARIBS",
+      "muelle": "Por asignar",
+      "terminal": "CICE O+C",
+      "naviera": "TIERRAMARAIRE",
+      "carga": "CONTENEDORES CONVENCIONAL",
+      "eta": "04/01/2027 01:00",
+      "etf": "04/01/2027 18:00",
+      "atraque": "",
+      "pais": "LIBERIA",
+      "eslora_m": 147.92,
+      "calado_m": 7.2,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
       "viaje": "261876",
       "buque": "MSC MAGNUM VII",
       "muelle": "Por asignar",
@@ -86,6 +122,24 @@
       "pais": "LIBERIA",
       "eslora_m": 299.99,
       "calado_m": 12.0,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
+      "viaje": "261898",
+      "buque": "MAERSK DANUBE",
+      "muelle": "Por asignar",
+      "terminal": "ICAVE",
+      "naviera": "MARITIMEX",
+      "carga": "CONTENEDORES ESPECIALIZADA",
+      "eta": "04/01/2027 06:00",
+      "etf": "05/01/2027 06:00",
+      "atraque": "",
+      "pais": "SINGAPUR",
+      "eslora_m": 255.0,
+      "calado_m": 13.3,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -1411,6 +1465,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-28 22:30",
+  "actualizado": "2026-12-29 00:15",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
