@@ -110,24 +110,6 @@
     },
     {
       "estatus": "Por arribar",
-      "viaje": "261768",
-      "buque": "DONINGTON",
-      "muelle": "Por asignar",
-      "terminal": "CICE, CPV, SSA",
-      "naviera": "ROVESA",
-      "carga": "AUTOMOVILES",
-      "eta": "01/01/2027 16:00",
-      "etf": "03/01/2027 23:00",
-      "atraque": "",
-      "pais": "LIBERIA",
-      "eslora_m": 199.96,
-      "calado_m": 8.5,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261927",
       "buque": "CMA CGM CALLAO",
       "muelle": "11 BAHIA NORTE / 12 BAHIA NORTE",
@@ -230,6 +212,24 @@
       "pais": "SINGAPUR",
       "eslora_m": 179.9,
       "calado_m": 8.0,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
+      "viaje": "261768",
+      "buque": "DONINGTON",
+      "muelle": "Por asignar",
+      "terminal": "CICE, CPV, SSA",
+      "naviera": "ROVESA",
+      "carga": "AUTOMOVILES",
+      "eta": "02/01/2027 06:00",
+      "etf": "04/01/2027 08:00",
+      "atraque": "",
+      "pais": "LIBERIA",
+      "eslora_m": 199.96,
+      "calado_m": 8.5,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -1189,6 +1189,24 @@
       "servicio": false
     },
     {
+      "estatus": "Atracado",
+      "viaje": "261931",
+      "buque": "BERNARDA",
+      "muelle": "11 BAHIA NORTE",
+      "terminal": "CICE O+C",
+      "naviera": "ROVESA",
+      "carga": "CONTENEDORES CONVENCIONAL",
+      "eta": "28/12/2026 14:00",
+      "etf": "29/12/2026 05:00",
+      "atraque": "28/12/2026 17:23",
+      "pais": "",
+      "eslora_m": 86.4,
+      "calado_m": 4.5,
+      "toneladas": "0/120",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
       "estatus": "Fondeado",
       "viaje": "261939",
       "buque": "PORT PIRIE",
@@ -1375,6 +1393,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-28 17:30",
+  "actualizado": "2026-12-28 18:05",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
