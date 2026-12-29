@@ -134,12 +134,12 @@
       "terminal": "CICE, CPV, SSA",
       "naviera": "TRANSMARINE",
       "carga": "AUTOMOVILES",
-      "eta": "01/01/2027 14:00",
-      "etf": "02/01/2027 14:00",
+      "eta": "02/01/2027 13:30",
+      "etf": "03/01/2027 13:30",
       "atraque": "",
       "pais": "MALTA",
       "eslora_m": 199.99,
-      "calado_m": 9.4,
+      "calado_m": 9.7,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -675,7 +675,7 @@
       "naviera": "CH MARITIME",
       "carga": "CARGA GENERAL",
       "eta": "26/12/2026 22:00",
-      "etf": "30/12/2026 11:43",
+      "etf": "31/12/2026 21:00",
       "atraque": "28/12/2026 12:50",
       "pais": "",
       "eslora_m": 151.58,
@@ -1501,6 +1501,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-29 17:25",
+  "actualizado": "2026-12-29 17:57",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
