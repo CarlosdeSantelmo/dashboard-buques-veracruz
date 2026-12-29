@@ -1154,24 +1154,6 @@
     },
     {
       "estatus": "Atracado",
-      "viaje": "261895",
-      "buque": "ONE TRITON",
-      "muelle": "14 BAHIA NORTE",
-      "terminal": "ICAVE",
-      "naviera": "MERITUS HOLDINGS",
-      "carga": "CONTENEDORES ESPECIALIZADA",
-      "eta": "26/12/2026 09:00",
-      "etf": "27/12/2026 10:00",
-      "atraque": "28/12/2026 13:07",
-      "pais": "",
-      "eslora_m": 304.06,
-      "calado_m": 12.8,
-      "toneladas": "500/500",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Atracado",
       "viaje": "261868",
       "buque": "CAPE",
       "muelle": "9 NORTE",
@@ -1239,24 +1221,6 @@
       "eslora_m": 183.06,
       "calado_m": 11.0,
       "toneladas": "30000/0",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Atracado",
-      "viaje": "261931",
-      "buque": "BERNARDA",
-      "muelle": "11 BAHIA NORTE",
-      "terminal": "CICE O+C",
-      "naviera": "ROVESA",
-      "carga": "CONTENEDORES CONVENCIONAL",
-      "eta": "28/12/2026 14:00",
-      "etf": "29/12/2026 05:00",
-      "atraque": "28/12/2026 17:23",
-      "pais": "",
-      "eslora_m": 86.4,
-      "calado_m": 4.5,
-      "toneladas": "0/120",
       "motivo_fondeo": "",
       "servicio": false
     },
@@ -1465,6 +1429,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-29 04:40",
+  "actualizado": "2026-12-29 05:36",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
