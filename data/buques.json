@@ -1064,24 +1064,6 @@
     },
     {
       "estatus": "Atracado",
-      "viaje": "261554",
-      "buque": "MARTY J.",
-      "muelle": "DIQUE N5 SUR",
-      "terminal": "TNG",
-      "naviera": "MARITIMEX",
-      "carga": "REPARACION BUQUE",
-      "eta": "26/10/2026 06:00",
-      "etf": "26/12/2026 06:00",
-      "atraque": "01/12/2026 12:10",
-      "pais": "",
-      "eslora_m": 121.92,
-      "calado_m": 4.0,
-      "toneladas": "0/0",
-      "motivo_fondeo": "",
-      "servicio": true
-    },
-    {
-      "estatus": "Atracado",
       "viaje": "261944",
       "buque": "RELIABILITY",
       "muelle": "PEMEX PTE",
@@ -1447,6 +1429,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-30 16:05",
+  "actualizado": "2026-12-30 17:00",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
