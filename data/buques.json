@@ -1226,24 +1226,6 @@
     },
     {
       "estatus": "Atracado",
-      "viaje": "261929",
-      "buque": "CMA CGM PUCCINI",
-      "muelle": "13 BAHIA NORTE",
-      "terminal": "ICAVE",
-      "naviera": "TRANSPAC",
-      "carga": "CONTENEDORES ESPECIALIZADA",
-      "eta": "28/12/2026 06:00",
-      "etf": "29/12/2026 06:00",
-      "atraque": "29/12/2026 9:08",
-      "pais": "",
-      "eslora_m": 277.3,
-      "calado_m": 9.1,
-      "toneladas": "500/500",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Atracado",
       "viaje": "250655",
       "buque": "SAAM HUASTECA",
       "muelle": "16 BAHIA NORTE",
@@ -1573,6 +1555,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-30 00:44",
+  "actualizado": "2026-12-30 01:55",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
