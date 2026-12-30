@@ -164,6 +164,24 @@
     },
     {
       "estatus": "Por arribar",
+      "viaje": "261892",
+      "buque": "BONITA AQUA",
+      "muelle": "CEM",
+      "terminal": "VOPK, EXC, PETRA",
+      "naviera": "MARITIMEX",
+      "carga": "LIQUIDOS",
+      "eta": "30/12/2026 06:00",
+      "etf": "01/01/2027 06:00",
+      "atraque": "",
+      "pais": "PANAMA",
+      "eslora_m": 142.02,
+      "calado_m": 7.3,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
       "viaje": "261961",
       "buque": "IONIC SPIRIT",
       "muelle": "Por asignar",
@@ -283,24 +301,6 @@
       "atraque": "",
       "pais": "LIBERIA",
       "eslora_m": 169.99,
-      "calado_m": 8.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
-      "viaje": "261892",
-      "buque": "BONITA AQUA",
-      "muelle": "CEM",
-      "terminal": "VOPK, EXC, PETRA",
-      "naviera": "MARITIMEX",
-      "carga": "LIQUIDOS",
-      "eta": "30/12/2026 06:00",
-      "etf": "01/01/2027 06:00",
-      "atraque": "",
-      "pais": "PANAMA",
-      "eslora_m": 142.02,
       "calado_m": 8.0,
       "toneladas": "",
       "motivo_fondeo": "",
@@ -1519,6 +1519,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-29 22:46",
+  "actualizado": "2026-12-29 23:41",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
