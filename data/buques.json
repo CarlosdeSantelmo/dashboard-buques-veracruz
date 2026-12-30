@@ -2,24 +2,6 @@
   "buques": [
     {
       "estatus": "Por arribar",
-      "viaje": "261927",
-      "buque": "CMA CGM CALLAO",
-      "muelle": "11 BAHIA NORTE / 12 BAHIA NORTE",
-      "terminal": "CICE O+C",
-      "naviera": "TRANSPAC",
-      "carga": "CONTENEDORES CONVENCIONAL",
-      "eta": "29/12/2026 20:00",
-      "etf": "30/12/2026 08:00",
-      "atraque": "",
-      "pais": "MALTA",
-      "eslora_m": 166.15,
-      "calado_m": 8.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261855",
       "buque": "MSC NOA",
       "muelle": "13 BAHIA NORTE / 14 BAHIA NORTE",
@@ -158,6 +140,24 @@
       "pais": "LIBERIA",
       "eslora_m": 147.92,
       "calado_m": 7.2,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
+      "viaje": "261927",
+      "buque": "CMA CGM CALLAO",
+      "muelle": "11 BAHIA NORTE / 12 BAHIA NORTE",
+      "terminal": "CICE O+C",
+      "naviera": "TRANSPAC",
+      "carga": "CONTENEDORES CONVENCIONAL",
+      "eta": "29/12/2026 20:00",
+      "etf": "30/12/2026 08:00",
+      "atraque": "",
+      "pais": "MALTA",
+      "eslora_m": 166.15,
+      "calado_m": 5.2,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -825,6 +825,24 @@
       "eslora_m": 179.9,
       "calado_m": 7.1,
       "toneladas": "1000/1000",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Atracado",
+      "viaje": "261933",
+      "buque": "SFL CONDUCTOR",
+      "muelle": "7 S",
+      "terminal": "SSA",
+      "naviera": "MERITUS",
+      "carga": "AUTOMOVILES",
+      "eta": "29/12/2026 17:00",
+      "etf": "30/12/2026 08:00",
+      "atraque": "29/12/2026 17:47",
+      "pais": "",
+      "eslora_m": 199.99,
+      "calado_m": 7.8,
+      "toneladas": "279/0",
       "motivo_fondeo": "",
       "servicio": false
     },
@@ -1501,6 +1519,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-29 17:57",
+  "actualizado": "2026-12-29 18:34",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
