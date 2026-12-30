@@ -200,24 +200,6 @@
     },
     {
       "estatus": "Por arribar",
-      "viaje": "261879",
-      "buque": "MSC JAVELIN IX",
-      "muelle": "13 BAHIA NORTE / 14 BAHIA NORTE",
-      "terminal": "ICAVE",
-      "naviera": "MSC",
-      "carga": "CONTENEDORES ESPECIALIZADA",
-      "eta": "30/12/2026 07:00",
-      "etf": "30/12/2026 17:00",
-      "atraque": "",
-      "pais": "PORTUGAL",
-      "eslora_m": 333.58,
-      "calado_m": 12.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261957",
       "buque": "STOLT QUETZAL",
       "muelle": "Por asignar",
@@ -302,24 +284,6 @@
       "pais": "LIBERIA",
       "eslora_m": 169.99,
       "calado_m": 8.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
-      "viaje": "261952",
-      "buque": "NORD VISION",
-      "muelle": "10 BAHIA NORTE",
-      "terminal": "ESJ RENOVA",
-      "naviera": "ERNESTO VARGAS OROZCO",
-      "carga": "COMBUSTIBLE (FLUIDO)",
-      "eta": "30/12/2026 06:00",
-      "etf": "31/12/2026 06:00",
-      "atraque": "",
-      "pais": "ISLAS MARSHALL",
-      "eslora_m": 183.07,
-      "calado_m": 12.3,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -1298,24 +1262,6 @@
     },
     {
       "estatus": "Atracado",
-      "viaje": "261928",
-      "buque": "COLOMBIA EXPRES",
-      "muelle": "14 BAHIA NORTE",
-      "terminal": "ICAVE",
-      "naviera": "TRANSPAC",
-      "carga": "CONTENEDORES ESPECIALIZADA",
-      "eta": "29/12/2026 04:00",
-      "etf": "30/12/2026 04:00",
-      "atraque": "29/12/2026 5:47",
-      "pais": "",
-      "eslora_m": 270.07,
-      "calado_m": 13.9,
-      "toneladas": "900/900",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Atracado",
       "viaje": "261743",
       "buque": "LMZ VEGA",
       "muelle": "9 SUR",
@@ -1555,6 +1501,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-30 06:07",
+  "actualizado": "2026-12-30 07:28",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
