@@ -920,6 +920,24 @@
     },
     {
       "estatus": "Atracado",
+      "viaje": "261712",
+      "buque": "EBANO",
+      "muelle": "REP. NAV. PTE SUR",
+      "terminal": "TNG",
+      "naviera": "CEVERTAM, S.A. DE C.V.",
+      "carga": "REPARACION BUQUE",
+      "eta": "19/11/2026 15:00",
+      "etf": "15/01/2027 23:00",
+      "atraque": "30/12/2026 19:23",
+      "pais": "",
+      "eslora_m": 90.92,
+      "calado_m": 3.9,
+      "toneladas": "0/0",
+      "motivo_fondeo": "",
+      "servicio": true
+    },
+    {
+      "estatus": "Atracado",
       "viaje": "222420",
       "buque": "TULA",
       "muelle": "REP. NAV. OTE NORTE",
@@ -932,24 +950,6 @@
       "pais": "",
       "eslora_m": 175.55,
       "calado_m": 6.5,
-      "toneladas": "0/0",
-      "motivo_fondeo": "",
-      "servicio": true
-    },
-    {
-      "estatus": "Atracado",
-      "viaje": "261712",
-      "buque": "EBANO",
-      "muelle": "DIQUE N?5 NORTE",
-      "terminal": "TNG",
-      "naviera": "CEVERTAM, S.A. DE C.V.",
-      "carga": "REPARACION BUQUE",
-      "eta": "19/11/2026 15:00",
-      "etf": "15/01/2027 23:00",
-      "atraque": "01/12/2026 9:50",
-      "pais": "",
-      "eslora_m": 90.92,
-      "calado_m": 3.9,
       "toneladas": "0/0",
       "motivo_fondeo": "",
       "servicio": true
@@ -1483,6 +1483,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-30 20:38",
+  "actualizado": "2026-12-30 21:40",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
