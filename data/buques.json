@@ -2,24 +2,6 @@
   "buques": [
     {
       "estatus": "Por arribar",
-      "viaje": "261963",
-      "buque": "SILVER PHILIPPA",
-      "muelle": "Por asignar",
-      "terminal": "ESJ RENOVA",
-      "naviera": "ERNESTO VARGAS OROZCO",
-      "carga": "COMBUSTIBLE (FLUIDO)",
-      "eta": "30/12/2026 13:00",
-      "etf": "31/12/2026 13:00",
-      "atraque": "",
-      "pais": "ISLAS MARSHALL",
-      "eslora_m": 183.06,
-      "calado_m": 11.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261930",
       "buque": "HOEGH TRANSPORT",
       "muelle": "Por asignar",
@@ -1483,6 +1465,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-31 03:40",
+  "actualizado": "2026-12-31 04:39",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
