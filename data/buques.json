@@ -56,6 +56,24 @@
     },
     {
       "estatus": "Por arribar",
+      "viaje": "261955",
+      "buque": "BERGE SNOWDON",
+      "muelle": "Por asignar",
+      "terminal": "TCE",
+      "naviera": "TWIN MARINE DE MEXICO",
+      "carga": "GRANEL AGRICOLA ESPECIALIZADO",
+      "eta": "06/01/2027 01:00",
+      "etf": "12/01/2027 23:00",
+      "atraque": "",
+      "pais": "LIBERIA",
+      "eslora_m": 179.97,
+      "calado_m": 9.09,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
       "viaje": "261788",
       "buque": "MSC PASSION III",
       "muelle": "11 BAHIA NORTE / 12 BAHIA NORTE",
@@ -518,6 +536,24 @@
       "pais": "PANAMA",
       "eslora_m": 118.55,
       "calado_m": 3.6,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
+      "viaje": "261924",
+      "buque": "OOCL VERACRUZ",
+      "muelle": "Por asignar",
+      "terminal": "ICAVE",
+      "naviera": "MARITIMEX",
+      "carga": "CONTENEDORES ESPECIALIZADA",
+      "eta": "06/01/2027 06:00",
+      "etf": "06/01/2027 22:00",
+      "atraque": "",
+      "pais": "LIBERIA",
+      "eslora_m": 254.94,
+      "calado_m": 11.0,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -1429,6 +1465,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-30 23:41",
+  "actualizado": "2026-12-31 00:45",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
