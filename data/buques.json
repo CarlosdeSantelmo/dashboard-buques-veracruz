@@ -1244,6 +1244,24 @@
     },
     {
       "estatus": "Fondeado",
+      "viaje": "261963",
+      "buque": "SILVER PHILIPPA",
+      "muelle": "Fondeadero",
+      "terminal": "Por asignar",
+      "naviera": "ERNESTO VARGAS OROZCO",
+      "carga": "COMBUSTIBLE (FLUIDO)",
+      "eta": "31/12/2026 5:36",
+      "etf": "",
+      "atraque": "",
+      "pais": "",
+      "eslora_m": null,
+      "calado_m": null,
+      "toneladas": "",
+      "motivo_fondeo": "INSTRUCCIONES DEL NAVIERO",
+      "servicio": false
+    },
+    {
+      "estatus": "Fondeado",
       "viaje": "261937",
       "buque": "GENCO AUVERGNE",
       "muelle": "Fondeadero",
@@ -1465,6 +1483,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-31 05:34",
+  "actualizado": "2026-12-31 06:35",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
