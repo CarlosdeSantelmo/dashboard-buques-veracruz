@@ -2,24 +2,6 @@
   "buques": [
     {
       "estatus": "Por arribar",
-      "viaje": "261768",
-      "buque": "DONINGTON",
-      "muelle": "1 N / 6 N / 7 E",
-      "terminal": "CICE, CPV, SSA",
-      "naviera": "ROVESA",
-      "carga": "AUTOMOVILES",
-      "eta": "02/01/2027 06:00",
-      "etf": "03/01/2027 16:00",
-      "atraque": "",
-      "pais": "LIBERIA",
-      "eslora_m": 199.96,
-      "calado_m": 8.5,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261935",
       "buque": "STOCKTON",
       "muelle": "6 S",
@@ -164,6 +146,24 @@
     },
     {
       "estatus": "Por arribar",
+      "viaje": "261768",
+      "buque": "DONINGTON",
+      "muelle": "1 N / 6 N / 7 E",
+      "terminal": "CICE, CPV, SSA",
+      "naviera": "ROVESA",
+      "carga": "AUTOMOVILES",
+      "eta": "02/01/2027 06:00",
+      "etf": "03/01/2027 16:00",
+      "atraque": "",
+      "pais": "LIBERIA",
+      "eslora_m": 199.96,
+      "calado_m": 8.5,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
       "viaje": "261854",
       "buque": "MSC CANBERRA II",
       "muelle": "11 BAHIA NORTE / 12 BAHIA NORTE",
@@ -230,6 +230,24 @@
       "pais": "ISLAS MARSHALL",
       "eslora_m": 182.8,
       "calado_m": 8.0,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
+      "viaje": "261945",
+      "buque": "MM I",
+      "muelle": "Por asignar",
+      "terminal": "CICE O+C",
+      "naviera": "ROVESA",
+      "carga": "CONTENEDORES CONVENCIONAL",
+      "eta": "07/01/2027 06:00",
+      "etf": "07/01/2027 23:00",
+      "atraque": "",
+      "pais": "PANAMA",
+      "eslora_m": 118.55,
+      "calado_m": 3.6,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -482,24 +500,6 @@
       "pais": "LIBERIA",
       "eslora_m": 299.99,
       "calado_m": 12.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
-      "viaje": "261945",
-      "buque": "MM I",
-      "muelle": "Por asignar",
-      "terminal": "CICE O+C",
-      "naviera": "ROVESA",
-      "carga": "CONTENEDORES CONVENCIONAL",
-      "eta": "04/01/2027 06:00",
-      "etf": "05/01/2027 23:00",
-      "atraque": "",
-      "pais": "PANAMA",
-      "eslora_m": 118.55,
-      "calado_m": 3.6,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -1429,6 +1429,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2027-01-01 11:29",
+  "actualizado": "2027-01-01 12:00",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
