@@ -1316,6 +1316,24 @@
     },
     {
       "estatus": "Fondeado",
+      "viaje": "261916",
+      "buque": "FAITH",
+      "muelle": "Fondeadero",
+      "terminal": "Por asignar",
+      "naviera": "TWIN MARINE DE MEXICO",
+      "carga": "GRANEL AGRICOLA CONVENCIONAL",
+      "eta": "01/01/2027 3:12",
+      "etf": "",
+      "atraque": "",
+      "pais": "",
+      "eslora_m": null,
+      "calado_m": null,
+      "toneladas": "",
+      "motivo_fondeo": "INSTRUCCIONES DEL NAVIERO",
+      "servicio": false
+    },
+    {
+      "estatus": "Fondeado",
       "viaje": "261969",
       "buque": "STI LA BOCA",
       "muelle": "Fondeadero",
@@ -1447,6 +1465,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2027-01-01 03:40",
+  "actualizado": "2027-01-01 04:39",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
