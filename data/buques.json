@@ -272,24 +272,6 @@
     },
     {
       "estatus": "Por arribar",
-      "viaje": "261916",
-      "buque": "FAITH",
-      "muelle": "4 NP",
-      "terminal": "SIPPB",
-      "naviera": "TWIN MARINE DE MEXICO",
-      "carga": "GRANEL AGRICOLA CONVENCIONAL",
-      "eta": "01/01/2027 01:00",
-      "etf": "05/01/2027 23:00",
-      "atraque": "",
-      "pais": "LIBERIA",
-      "eslora_m": 176.2,
-      "calado_m": 7.45,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261923",
       "buque": "TOUBKAL PARK",
       "muelle": "Por asignar",
@@ -1465,6 +1447,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2027-01-01 00:48",
+  "actualizado": "2027-01-01 02:00",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
