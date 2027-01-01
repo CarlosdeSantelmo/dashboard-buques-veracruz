@@ -200,24 +200,6 @@
     },
     {
       "estatus": "Por arribar",
-      "viaje": "261845",
-      "buque": "POLARIS LEADER",
-      "muelle": "1 N",
-      "terminal": "CICE, CPV, SSA, WST",
-      "naviera": "MERITUS",
-      "carga": "AUTOMOVILES",
-      "eta": "31/12/2026 23:00",
-      "etf": "01/01/2027 16:00",
-      "atraque": "",
-      "pais": "SINGAPUR",
-      "eslora_m": 179.9,
-      "calado_m": 8.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
       "viaje": "261951",
       "buque": "W KAMPALA",
       "muelle": "13 BAHIA NORTE / 14 BAHIA NORTE",
@@ -1411,6 +1393,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2026-12-31 18:29",
+  "actualizado": "2026-12-31 19:43",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
