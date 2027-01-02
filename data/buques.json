@@ -164,6 +164,24 @@
     },
     {
       "estatus": "Por arribar",
+      "viaje": "261949",
+      "buque": "CONTSHIP REX II",
+      "muelle": "11 BAHIA NORTE / 12 BAHIA NORTE",
+      "terminal": "CICE O+C",
+      "naviera": "TRANSPAC",
+      "carga": "CONTENEDORES CONVENCIONAL",
+      "eta": "02/01/2027 08:00",
+      "etf": "02/01/2027 17:00",
+      "atraque": "",
+      "pais": "CHIPRE",
+      "eslora_m": 161.3,
+      "calado_m": 6.9,
+      "toneladas": "",
+      "motivo_fondeo": "",
+      "servicio": false
+    },
+    {
+      "estatus": "Por arribar",
       "viaje": "261768",
       "buque": "DONINGTON",
       "muelle": "1 N / 6 N / 7 E",
@@ -392,24 +410,6 @@
       "pais": "LIBERIA",
       "eslora_m": 299.99,
       "calado_m": 12.0,
-      "toneladas": "",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Por arribar",
-      "viaje": "261949",
-      "buque": "CONTSHIP REX II",
-      "muelle": "11 BAHIA NORTE / 12 BAHIA NORTE",
-      "terminal": "CICE O+C",
-      "naviera": "TRANSPAC",
-      "carga": "CONTENEDORES CONVENCIONAL",
-      "eta": "02/01/2027 08:00",
-      "etf": "02/01/2027 17:00",
-      "atraque": "",
-      "pais": "CHIPRE",
-      "eslora_m": 161.3,
-      "calado_m": 8.0,
       "toneladas": "",
       "motivo_fondeo": "",
       "servicio": false
@@ -1429,6 +1429,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2027-01-02 09:25",
+  "actualizado": "2027-01-02 09:56",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
