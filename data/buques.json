@@ -758,24 +758,6 @@
     },
     {
       "estatus": "Atracado",
-      "viaje": "261954",
-      "buque": "MTM NEW YORK",
-      "muelle": "7 E",
-      "terminal": "EXCELLENCE",
-      "naviera": "MERITUS",
-      "carga": "LIQUIDOS",
-      "eta": "30/12/2026 10:00",
-      "etf": "02/01/2027 00:00",
-      "atraque": "31/12/2026 10:45",
-      "pais": "",
-      "eslora_m": 179.53,
-      "calado_m": 9.4,
-      "toneladas": "15000/0",
-      "motivo_fondeo": "",
-      "servicio": false
-    },
-    {
-      "estatus": "Atracado",
       "viaje": "261870",
       "buque": "QI XIAN LING",
       "muelle": "4 SP",
@@ -1447,6 +1429,6 @@
     ]
   },
   "errores": [],
-  "actualizado": "2027-01-01 19:45",
+  "actualizado": "2027-01-01 20:34",
   "fuente": "MediPort · tableros públicos del Puerto de Veracruz"
 }
